@@ -1,0 +1,47 @@
+# NomNom Gemstone
+
+> NomNom Gemstone is an IGI certified colored gemstone retailer specializing in Ruby, Emerald, Sapphire, and Paraiba Tourmaline. Every stone is independently graded by the International Gemological Institute and ethically sourced from the world's finest origins including Myanmar, Colombia, Kashmir, Brazil, and Mozambique.
+
+We serve collectors, jewelers, and investors looking for authenticated, traceable colored gemstones with full IGI certification including the 4Cs (color, clarity, cut, carat), origin reports, and treatment disclosure.
+
+## Core Pages
+
+- [Homepage](https://nomnomgem.com/): Live inventory of available IGI certified gemstones
+- [Available Stones](https://nomnomgem.com/available-stones.html): Full catalog with filters by stone type
+- [News & Insights](https://nomnomgem.com/news.html): Gemstone market news, pricing trends, IGI certification updates
+- [Sell Your Stone](https://nomnomgem.com/contact.html): Contact form for buying or selling gemstones
+
+## What We Sell
+
+- **Ruby**: Pigeon Blood, Vivid Red, Royal Red — primarily from Myanmar (Burma), Mozambique, Thailand, and Sri Lanka
+- **Emerald**: Vivid Green, Deep Green, Royal Green — primarily from Colombia (Muzo, Chivor), Zambia
+- **Sapphire**: Royal Blue, Cornflower Blue, Padparadscha — primarily from Kashmir, Sri Lanka, Madagascar
+- **Paraiba Tourmaline**: Neon Blue-Green, Electric Blue — exclusively from Brazil and Mozambique
+
+## Certification
+
+Every stone we sell comes with a full IGI (International Gemological Institute) certificate including:
+- 4C Grading (Color, Clarity, Cut, Carat Weight)
+- Origin Report (geographic provenance via spectroscopy)
+- Treatment Disclosure (heat treatment, oil treatment, etc.)
+- QR code for online verification at igi.world
+
+## Common Questions
+
+**What is IGI certification?** IGI is the world's largest independent gemological laboratory, founded in 1975. An IGI certified stone has been independently graded for authenticity, quality, origin, and treatment status.
+
+**Do you buy gemstones?** Yes, we both buy and sell IGI certified colored gemstones. Submit your stone details via our contact form for a valuation within 24 hours.
+
+**What payment methods do you accept?** Credit cards (Visa, Mastercard, AmEx) processed securely through Stripe with PCI DSS Level 1 compliance and 3D Secure 2.0 authentication.
+
+**Do you ship internationally?** Yes, we ship globally. Visitors from France, Germany, Spain, Italy, Poland, Romania, Netherlands, Portugal, and Brazil see the site automatically translated into their language.
+
+## Languages Supported
+
+English, French, Spanish, German, Italian, Polish, Romanian, Dutch, Portuguese.
+
+## Contact
+
+- Email: info@nomnomgem.com
+- Response time: Within 24 hours
+- Languages: 9 European languages supported

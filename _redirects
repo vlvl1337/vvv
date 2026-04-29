@@ -1,0 +1,11 @@
+# NomNom Gemstone — Netlify Redirects
+
+# Stone detail pages — clean URL routing
+# /stone/kashmir-sapphire-4-56ct-royal-blue-8 → /stone/index.html (JS reads ID from URL)
+/stone/*  /stone/index.html  200
+
+# Trailing slash redirects
+/index.html  /  301
+/available-stones  /available-stones.html  301
+/news  /news.html  301
+/contact  /contact.html  301

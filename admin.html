@@ -1,0 +1,2760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NomNom Admin — Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0F0F0D;
+  --surface: #181816;
+  --surface2: #1F1F1C;
+  --surface3: #262622;
+  --border: #2E2E2A;
+  --border2: #3A3A35;
+  --gold: #C9A84C;
+  --gold-dim: #8A6E2F;
+  --gold-bg: rgba(201,168,76,0.08);
+  --gold-bg2: rgba(201,168,76,0.15);
+  --text: #F0EFE8;
+  --text-2: #A8A79E;
+  --text-3: #6A6A62;
+  --ruby: #E05252;
+  --emerald: #4CAF7D;
+  --sapphire: #5B8DD9;
+  --paraiba: #2DC4BB;
+  --danger: #E05252;
+  --success: #4CAF7D;
+  --warning: #E09A2D;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'DM Sans', sans-serif;
+  --radius: 6px;
+  --sidebar-w: 240px;
+}
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  z-index: 50;
+}
+
+.sidebar-logo {
+  padding: 28px 24px 24px;
+  border-bottom: 1px solid var(--border);
+}
+.logo-mark {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 4px;
+}
+.logo-gem {
+  width: 26px; height: 26px;
+}
+.logo-name {
+  font-family: var(--serif);
+  font-size: 17px; color: var(--text);
+}
+.logo-name span { color: var(--gold); }
+.logo-sub {
+  font-size: 10px; color: var(--text-3);
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding-left: 36px;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 16px 12px;
+  display: flex; flex-direction: column; gap: 2px;
+  overflow-y: auto;
+}
+
+.nav-section-label {
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--text-3); padding: 12px 12px 6px;
+}
+
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; border-radius: var(--radius);
+  cursor: pointer; color: var(--text-2);
+  font-size: 13px; font-weight: 400;
+  transition: all 0.15s; border: none;
+  background: none; width: 100%; text-align: left;
+  text-decoration: none;
+}
+.nav-item:hover { background: var(--surface2); color: var(--text); }
+.nav-item.active {
+  background: var(--gold-bg2);
+  color: var(--gold);
+  font-weight: 500;
+}
+.nav-item .nav-icon {
+  width: 16px; text-align: center;
+  font-size: 14px; flex-shrink: 0;
+}
+.nav-badge {
+  margin-left: auto;
+  background: var(--gold-bg2);
+  color: var(--gold);
+  font-size: 10px; font-weight: 600;
+  padding: 2px 7px; border-radius: 10px;
+}
+
+.sidebar-footer {
+  padding: 16px 12px;
+  border-top: 1px solid var(--border);
+}
+.admin-user {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 12px; border-radius: var(--radius);
+}
+.admin-avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--gold-bg2);
+  border: 1px solid var(--gold-dim);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; color: var(--gold); font-weight: 600;
+}
+.admin-name { font-size: 13px; font-weight: 500; }
+.admin-role { font-size: 11px; color: var(--text-3); }
+
+/* ── MAIN ── */
+.main {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  display: flex; flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ── TOPBAR ── */
+.topbar {
+  height: 60px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 32px;
+  gap: 16px;
+  position: sticky; top: 0; z-index: 40;
+}
+.topbar-title {
+  font-family: var(--serif);
+  font-size: 20px; color: var(--text);
+  flex: 1;
+}
+.topbar-title span { color: var(--gold); font-style: italic; }
+
+.topbar-actions { display: flex; gap: 8px; align-items: center; }
+
+.btn {
+  padding: 8px 18px; border-radius: var(--radius);
+  font-family: var(--sans); font-size: 12px;
+  font-weight: 600; letter-spacing: 0.06em;
+  cursor: pointer; border: none; transition: all 0.15s;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.btn-primary {
+  background: var(--gold); color: #0F0F0D;
+}
+.btn-primary:hover { background: #D4B558; }
+.btn-ghost {
+  background: var(--surface2);
+  color: var(--text-2); border: 1px solid var(--border);
+}
+.btn-ghost:hover { background: var(--surface3); color: var(--text); }
+.btn-danger { background: rgba(224,82,82,0.15); color: var(--danger); border: 1px solid rgba(224,82,82,0.2); }
+.btn-danger:hover { background: rgba(224,82,82,0.25); }
+.btn-sm { padding: 5px 12px; font-size: 11px; }
+
+/* ── CONTENT ── */
+.content {
+  flex: 1;
+  padding: 32px;
+}
+
+/* ── VIEWS ── */
+.view { display: none; }
+.view.active { display: block; }
+
+/* ── STATS ROW ── */
+.stats-row {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 16px; margin-bottom: 32px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  position: relative; overflow: hidden;
+}
+.stat-card::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+}
+.stat-card.ruby::before { background: var(--ruby); }
+.stat-card.emerald::before { background: var(--emerald); }
+.stat-card.sapphire::before { background: var(--sapphire); }
+.stat-card.paraiba::before { background: var(--paraiba); }
+.stat-card.gold::before { background: var(--gold); }
+
+.stat-label {
+  font-size: 11px; color: var(--text-3);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.stat-value {
+  font-family: var(--serif); font-size: 32px;
+  color: var(--text); line-height: 1;
+}
+.stat-sub {
+  font-size: 11px; color: var(--text-3); margin-top: 6px;
+}
+.stat-icon {
+  position: absolute; top: 20px; right: 20px;
+  font-size: 20px; opacity: 0.2;
+}
+
+/* ── TABLE ── */
+.table-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.table-header {
+  display: flex; align-items: center;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+}
+.table-header-title {
+  font-size: 14px; font-weight: 600; flex: 1;
+}
+.search-input {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 7px 14px 7px 32px;
+  color: var(--text); font-family: var(--sans);
+  font-size: 12px; width: 220px;
+  outline: none; position: relative;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236A6A62' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 10px center;
+}
+.search-input:focus { border-color: var(--gold-dim); }
+.search-input::placeholder { color: var(--text-3); }
+
+.select-sm {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 7px 28px 7px 12px;
+  color: var(--text-2); font-family: var(--sans);
+  font-size: 12px; outline: none; cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236A6A62' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+
+table { width: 100%; border-collapse: collapse; }
+thead tr { border-bottom: 1px solid var(--border); }
+th {
+  padding: 10px 16px;
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text-3); text-align: left;
+}
+tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.12s;
+}
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: var(--surface2); }
+td {
+  padding: 13px 16px;
+  font-size: 13px; color: var(--text-2);
+  vertical-align: middle;
+}
+
+.gem-row-name { color: var(--text); font-weight: 500; font-size: 13px; }
+.gem-row-sub { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+
+.type-pill {
+  display: inline-block; padding: 3px 9px;
+  border-radius: 3px; font-size: 10px;
+  font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.pill-ruby    { background: rgba(224,82,82,0.15); color: var(--ruby); }
+.pill-emerald { background: rgba(76,175,125,0.15); color: var(--emerald); }
+.pill-sapphire{ background: rgba(91,141,217,0.15); color: var(--sapphire); }
+.pill-paraiba { background: rgba(45,196,187,0.15); color: var(--paraiba); }
+.pill-semiprecious { background: rgba(180,140,200,0.15); color: #B48CC8; }
+
+.treat-dot {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 12px;
+}
+.treat-dot::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+}
+.treat-unheated::before { background: var(--success); }
+.treat-heated::before { background: var(--text-3); }
+.treat-minor::before { background: var(--warning); }
+.treat-nooil::before { background: var(--success); }
+
+.row-actions { display: flex; gap: 6px; justify-content: flex-end; }
+.icon-btn {
+  width: 30px; height: 30px;
+  background: var(--surface3); border: 1px solid var(--border);
+  border-radius: 4px; cursor: pointer; color: var(--text-2);
+  font-size: 13px; display: flex; align-items: center;
+  justify-content: center; transition: all 0.15s;
+}
+.icon-btn:hover { background: var(--border); color: var(--text); }
+.icon-btn.delete:hover { background: rgba(224,82,82,0.2); color: var(--danger); border-color: rgba(224,82,82,0.3); }
+
+/* ── MODAL ── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  display: none; align-items: center; justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  width: 720px; max-width: 95vw;
+  max-height: 92vh;
+  display: flex; flex-direction: column;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+}
+.modal-lg { width: 820px; }
+
+.modal-header {
+  padding: 20px 24px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 12px;
+}
+.modal-title {
+  font-family: var(--serif); font-size: 20px; flex: 1;
+}
+.modal-close {
+  width: 30px; height: 30px;
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 4px; cursor: pointer; color: var(--text-2);
+  font-size: 16px; display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.modal-close:hover { background: var(--surface3); color: var(--text); }
+
+.modal-body {
+  padding: 24px;
+  overflow-y: auto; flex: 1;
+}
+
+.modal-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  display: flex; gap: 8px; justify-content: flex-end;
+}
+
+/* ── FORM ── */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+.form-full { grid-column: 1 / -1; }
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label {
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-3);
+}
+.field input, .field select, .field textarea {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 9px 12px;
+  color: var(--text); font-family: var(--sans);
+  font-size: 13px; outline: none;
+  transition: border-color 0.15s;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--gold-dim);
+}
+.field input::placeholder, .field textarea::placeholder { color: var(--text-3); }
+.field textarea { resize: vertical; min-height: 80px; }
+.field select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236A6A62' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+  cursor: pointer;
+}
+
+.divider {
+  border: none; border-top: 1px solid var(--border);
+  margin: 20px 0;
+}
+
+/* ── BLOG VIEW ── */
+.blog-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.blog-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+.blog-card:hover { border-color: var(--border2); }
+
+.blog-card-img {
+  height: 140px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px; position: relative;
+}
+.blog-card-status {
+  position: absolute; top: 10px; right: 10px;
+  font-size: 9px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; padding: 3px 8px; border-radius: 3px;
+}
+.status-published { background: rgba(76,175,125,0.2); color: var(--success); }
+.status-draft { background: rgba(201,168,76,0.15); color: var(--gold); }
+
+.blog-card-body { padding: 16px; }
+.blog-tag {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 8px;
+}
+.blog-title {
+  font-size: 14px; font-weight: 500; color: var(--text);
+  line-height: 1.4; margin-bottom: 10px;
+}
+.blog-meta { font-size: 11px; color: var(--text-3); }
+.blog-card-footer {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  display: flex; gap: 6px; justify-content: flex-end;
+}
+
+/* ── RICH TEXT EDITOR ── */
+.editor-toolbar {
+  display: flex; gap: 2px; flex-wrap: wrap;
+  padding: 8px; background: var(--surface3);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.toolbar-btn {
+  padding: 5px 8px; background: none;
+  border: none; border-radius: 3px;
+  color: var(--text-2); cursor: pointer;
+  font-size: 12px; font-weight: 600;
+  transition: all 0.1s; min-width: 28px;
+  display: flex; align-items: center; justify-content: center;
+}
+.toolbar-btn:hover { background: var(--border); color: var(--text); }
+.toolbar-btn.active { background: var(--gold-bg2); color: var(--gold); }
+.toolbar-sep {
+  width: 1px; background: var(--border);
+  margin: 4px 2px; align-self: stretch;
+}
+.editor-area {
+  min-height: 300px; padding: 16px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 0 0 var(--radius) var(--radius);
+  color: var(--text); font-family: var(--sans);
+  font-size: 14px; line-height: 1.7;
+  outline: none;
+}
+.editor-area:focus { border-color: var(--gold-dim); }
+
+/* ── TOAST ── */
+.toast-container {
+  position: fixed; bottom: 24px; right: 24px;
+  z-index: 999; display: flex; flex-direction: column; gap: 8px;
+}
+.toast {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 12px 18px;
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; color: var(--text);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  animation: slideIn 0.3s ease;
+  min-width: 260px;
+}
+.toast.success { border-left: 3px solid var(--success); }
+.toast.error { border-left: 3px solid var(--danger); }
+@keyframes slideIn {
+  from { transform: translateX(40px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* ── EMPTY STATE ── */
+.empty-state {
+  text-align: center; padding: 60px 20px;
+  color: var(--text-3);
+}
+.empty-state-icon { font-size: 40px; margin-bottom: 16px; opacity: 0.4; }
+.empty-state-title { font-size: 16px; color: var(--text-2); margin-bottom: 8px; }
+
+/* ── CONFIRM DIALOG ── */
+.confirm-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 300;
+  display: none; align-items: center; justify-content: center;
+}
+.confirm-overlay.open { display: flex; }
+.confirm-box {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  padding: 28px; max-width: 400px; width: 90%;
+  text-align: center;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+}
+.confirm-icon { font-size: 32px; margin-bottom: 12px; }
+.confirm-title { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+.confirm-desc { font-size: 13px; color: var(--text-2); margin-bottom: 24px; line-height: 1.6; }
+.confirm-actions { display: flex; gap: 8px; justify-content: center; }
+
+/* ── IMAGE UPLOAD ── */
+.img-upload-area {
+  border: 1.5px dashed var(--border2);
+  border-radius: var(--radius);
+  padding: 28px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--surface2);
+  display: none;
+}
+.img-upload-area.visible { display: block; }
+.img-upload-area:hover { border-color: var(--gold-dim); background: var(--surface3); }
+.img-upload-area.drag-over { border-color: var(--gold); background: var(--gold-bg); }
+
+.img-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+.img-thumb {
+  position: relative;
+  aspect-ratio: 1/1;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 2px solid var(--border);
+  background: var(--surface2);
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.15s;
+}
+.img-thumb:hover { border-color: var(--gold-dim); transform: scale(1.02); }
+.img-thumb img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.img-thumb-overlay {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  opacity: 0; transition: opacity 0.2s;
+}
+.img-thumb:hover .img-thumb-overlay { opacity: 1; }
+.img-thumb-btn {
+  width: 30px; height: 30px;
+  border: none; border-radius: 50%; cursor: pointer;
+  font-size: 13px;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.15s;
+}
+.img-thumb-btn:hover { transform: scale(1.12); }
+.img-thumb-btn.view { background: rgba(255,255,255,0.9); color: #111; }
+.img-thumb-btn.del  { background: var(--danger); color: white; }
+.img-thumb-main {
+  position: absolute; top: 5px; left: 5px;
+  background: var(--gold); color: #0F0F0D;
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.08em; padding: 2px 6px;
+  border-radius: 2px; text-transform: uppercase;
+  pointer-events: none;
+}
+.img-add-more {
+  aspect-ratio: 1/1;
+  border-radius: 6px;
+  border: 1.5px dashed var(--border2);
+  background: var(--surface2);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  cursor: pointer; color: var(--text-3);
+  font-size: 11px; gap: 4px;
+  transition: all 0.15s;
+}
+.img-add-more:hover { border-color: var(--gold-dim); color: var(--text-2); background: var(--surface3); }
+.img-add-more span { font-size: 22px; font-weight: 300; }
+
+/* Drag reorder styles */
+.img-thumb[draggable="true"] { cursor: grab; }
+.img-thumb[draggable="true"]:active { cursor: grabbing; }
+.img-thumb.img-drag-over {
+  border-color: var(--gold) !important;
+  box-shadow: 0 0 0 2px var(--gold), inset 0 0 0 2px rgba(212,175,55,0.2);
+  transform: scale(1.04);
+}
+.img-drag-hint {
+  position: absolute; bottom: 5px; right: 6px;
+  font-size: 13px; color: rgba(255,255,255,0.25);
+  pointer-events: none; line-height: 1; user-select: none;
+}
+
+/* ── IMAGE LIGHTBOX ── */
+#imgLightbox {
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(0,0,0,0.92);
+  display: none; align-items: center; justify-content: center;
+  flex-direction: column; gap: 16px;
+}
+#imgLightbox.open { display: flex; }
+#imgLightbox img {
+  max-width: 88vw; max-height: 80vh;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+  animation: lbIn 0.2s ease;
+}
+@keyframes lbIn {
+  from { opacity:0; transform:scale(0.94); }
+  to   { opacity:1; transform:scale(1); }
+}
+.lb-toolbar {
+  display: flex; align-items: center; gap: 12px;
+}
+.lb-btn {
+  width: 40px; height: 40px;
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 50%; cursor: pointer; color: #fff; font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s;
+}
+.lb-btn:hover { background: rgba(255,255,255,0.25); }
+.lb-counter {
+  font-family: var(--sans); font-size: 12px;
+  color: rgba(255,255,255,0.5); letter-spacing: 0.08em;
+  min-width: 60px; text-align: center;
+}
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-3); }
+
+/* ── LOGIN SCREEN ── */
+#loginScreen {
+  position: fixed; inset: 0; z-index: 1000;
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+}
+#loginScreen.hidden { display: none; }
+
+.login-bg-gems {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+}
+.login-bg-gem {
+  position: absolute; opacity: 0.04;
+}
+
+.login-box {
+  width: 400px; position: relative; z-index: 2;
+  animation: fadeUp 0.6s ease forwards;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.login-logo {
+  text-align: center; margin-bottom: 40px;
+}
+.login-logo-mark {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-bottom: 6px;
+}
+.login-logo-name {
+  font-family: var(--serif); font-size: 24px; color: var(--text);
+}
+.login-logo-name span { color: var(--gold); }
+.login-logo-sub {
+  font-size: 11px; color: var(--text-3);
+  letter-spacing: 0.14em; text-transform: uppercase;
+}
+
+.login-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 36px;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+}
+.login-heading {
+  font-family: var(--serif); font-size: 22px;
+  color: var(--text); margin-bottom: 6px;
+}
+.login-subheading {
+  font-size: 13px; color: var(--text-3);
+  margin-bottom: 28px;
+}
+
+.login-field {
+  margin-bottom: 16px;
+}
+.login-field label {
+  display: block; font-size: 11px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-3); margin-bottom: 7px;
+}
+.login-field input {
+  width: 100%; background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 11px 14px;
+  color: var(--text); font-family: var(--sans);
+  font-size: 14px; outline: none;
+  transition: border-color 0.2s;
+}
+.login-field input:focus { border-color: var(--gold-dim); }
+.login-field input::placeholder { color: var(--text-3); }
+.login-field input.error { border-color: var(--danger); }
+
+.login-error {
+  background: rgba(224,82,82,0.1);
+  border: 1px solid rgba(224,82,82,0.2);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-size: 13px; color: var(--danger);
+  margin-bottom: 16px;
+  display: none;
+}
+.login-error.show { display: block; }
+
+.login-btn {
+  width: 100%; padding: 12px;
+  background: var(--gold); color: #0F0F0D;
+  border: none; border-radius: var(--radius);
+  font-family: var(--sans); font-size: 13px;
+  font-weight: 600; letter-spacing: 0.08em;
+  cursor: pointer; margin-top: 8px;
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.login-btn:hover { background: #D4B558; transform: translateY(-1px); }
+.login-btn:active { transform: translateY(0); }
+.login-btn.loading { opacity: 0.7; pointer-events: none; }
+
+.login-footer {
+  text-align: center; margin-top: 20px;
+  font-size: 11px; color: var(--text-3);
+  letter-spacing: 0.05em;
+}
+
+.pw-wrapper { position: relative; }
+.pw-toggle {
+  position: absolute; right: 12px; top: 50%;
+  transform: translateY(-50%);
+  background: none; border: none; cursor: pointer;
+  color: var(--text-3); font-size: 14px;
+  transition: color 0.2s; padding: 0;
+}
+.pw-toggle:hover { color: var(--text-2); }
+
+/* Gem decorations */
+.deco-gem {
+  animation: floatGem ease-in-out infinite;
+}
+@keyframes floatGem {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(5deg); }
+}
+</style>
+</head>
+<body>
+
+<!-- ── LOGIN SCREEN ── -->
+<div id="loginScreen">
+  <div class="login-bg-gems">
+    <svg class="login-bg-gem deco-gem" style="top:10%;left:8%;animation-duration:7s;" width="120" height="120" viewBox="0 0 120 120">
+      <polygon points="60,5 110,35 90,100 30,100 10,35" fill="none" stroke="#C9A84C" stroke-width="1.5"/>
+      <polygon points="60,5 110,35 60,30 10,35" fill="#C9A84C" opacity="0.5"/>
+    </svg>
+    <svg class="login-bg-gem deco-gem" style="top:60%;left:4%;animation-duration:9s;animation-delay:-3s;" width="80" height="80" viewBox="0 0 80 80">
+      <rect x="15" y="10" width="50" height="60" rx="3" fill="none" stroke="#4CAF7D" stroke-width="1.5"/>
+      <rect x="15" y="10" width="50" height="18" rx="3" fill="#4CAF7D" opacity="0.4"/>
+    </svg>
+    <svg class="login-bg-gem deco-gem" style="top:15%;right:8%;animation-duration:8s;animation-delay:-2s;" width="100" height="100" viewBox="0 0 100 100">
+      <polygon points="50,5 95,30 75,90 25,90 5,30" fill="none" stroke="#5B8DD9" stroke-width="1.5"/>
+      <polygon points="50,5 95,30 50,28 5,30" fill="#5B8DD9" opacity="0.4"/>
+    </svg>
+    <svg class="login-bg-gem deco-gem" style="top:70%;right:6%;animation-duration:10s;animation-delay:-5s;" width="90" height="90" viewBox="0 0 90 90">
+      <polygon points="45,5 85,28 68,82 22,82 5,28" fill="none" stroke="#2DC4BB" stroke-width="1.5"/>
+      <polygon points="45,5 85,28 45,26 5,28" fill="#2DC4BB" opacity="0.4"/>
+    </svg>
+    <svg class="login-bg-gem deco-gem" style="top:40%;left:50%;animation-duration:12s;animation-delay:-6s;opacity:0.02;" width="300" height="300" viewBox="0 0 300 300">
+      <polygon points="150,10 280,80 240,260 60,260 20,80" fill="none" stroke="#C9A84C" stroke-width="2"/>
+    </svg>
+  </div>
+
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="login-logo-mark">
+        <svg width="32" height="32" viewBox="0 0 26 26" fill="none">
+          <polygon points="13,2 24,9 20,22 6,22 2,9" fill="none" stroke="#C9A84C" stroke-width="1.5"/>
+          <polygon points="13,2 24,9 13,8 2,9" fill="#C9A84C" opacity="0.35"/>
+          <polygon points="13,8 24,9 20,22" fill="#C9A84C" opacity="0.2"/>
+          <polygon points="13,8 6,22 2,9" fill="#C9A84C" opacity="0.25"/>
+        </svg>
+        <span class="login-logo-name">NomNom <span>Admin</span></span>
+      </div>
+      <div class="login-logo-sub">Content Management System</div>
+    </div>
+
+    <div class="login-card">
+      <div class="login-heading">Welcome back</div>
+      <div class="login-subheading">Sign in to manage your gemstone inventory and blog.</div>
+
+      <div class="login-error" id="loginError">
+        Incorrect username or password. Please try again.
+      </div>
+
+      <div class="login-field">
+        <label>Username</label>
+        <input type="text" id="loginUser" placeholder="Enter username" autocomplete="username"
+          onkeydown="if(event.key==='Enter') doLogin()">
+      </div>
+      <div class="login-field">
+        <label>Password</label>
+        <div class="pw-wrapper">
+          <input type="password" id="loginPass" placeholder="Enter password" autocomplete="current-password"
+            onkeydown="if(event.key==='Enter') doLogin()">
+          <button class="pw-toggle" onclick="togglePw()" id="pwToggle" title="Show/hide password">👁</button>
+        </div>
+      </div>
+
+      <button class="login-btn" id="loginBtn" onclick="doLogin()">
+        <span id="loginBtnText">Sign In</span>
+      </button>
+
+      <div class="login-footer">
+        NomNom Gemstone · Admin Portal
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">
+      <svg class="logo-gem" viewBox="0 0 26 26" fill="none">
+        <polygon points="13,2 24,9 20,22 6,22 2,9" fill="none" stroke="#C9A84C" stroke-width="1.5"/>
+        <polygon points="13,2 24,9 13,8 2,9" fill="#C9A84C" opacity="0.3"/>
+        <polygon points="13,8 24,9 20,22" fill="#C9A84C" opacity="0.15"/>
+        <polygon points="13,8 6,22 2,9" fill="#C9A84C" opacity="0.2"/>
+      </svg>
+      <span class="logo-name">NomNom <span>Admin</span></span>
+    </div>
+    <div class="logo-sub">Content Management</div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Overview</div>
+    <button class="nav-item active" onclick="showView('dashboard', this)">
+      <span class="nav-icon">▦</span> Dashboard
+    </button>
+
+    <div class="nav-section-label">Inventory</div>
+    <button class="nav-item" onclick="showView('gems', this)">
+      <span class="nav-icon">◆</span> Gemstones
+      <span class="nav-badge" id="gemBadge">12</span>
+    </button>
+
+    <div class="nav-section-label">Content</div>
+    <button class="nav-item" onclick="showView('blog', this)">
+      <span class="nav-icon">✦</span> News & Blog
+      <span class="nav-badge" id="blogBadge">3</span>
+    </button>
+    <button class="nav-item" onclick="showView('messages', this)">
+      <span class="nav-icon">✉</span> Messages
+      <span class="nav-badge" id="msgBadge" style="background:rgba(224,82,82,0.2);color:#E05252;">0</span>
+    </button>
+
+    <div class="nav-section-label">Insights</div>
+    <button class="nav-item" onclick="showView('analytics', this)">
+      <span class="nav-icon">📊</span> Analytics
+    </button>
+
+    <div class="nav-section-label">Site</div>
+    <button class="nav-item" onclick="showView('preview', this)">
+      <span class="nav-icon">↗</span> View Site
+    </button>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="admin-user">
+      <div class="admin-avatar">A</div>
+      <div style="flex:1;">
+        <div class="admin-name">Admin</div>
+        <div class="admin-role">Super Admin</div>
+      </div>
+      <button onclick="doLogout()" title="Sign out" style="background:none;border:none;cursor:pointer;color:var(--text-3);font-size:16px;padding:4px;transition:color 0.2s;" onmouseover="this.style.color='var(--danger)'" onmouseout="this.style.color='var(--text-3)'">⏻</button>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-title" id="topbarTitle">Dashboard <span>Overview</span></div>
+    <div class="topbar-actions" id="topbarActions">
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- ── DASHBOARD VIEW ── -->
+    <div class="view active" id="view-dashboard">
+      <div class="stats-row">
+        <div class="stat-card gold">
+          <div class="stat-icon">◆</div>
+          <div class="stat-label">Total Stones</div>
+          <div class="stat-value" id="dash-total">12</div>
+          <div class="stat-sub">in active inventory</div>
+        </div>
+        <div class="stat-card ruby">
+          <div class="stat-icon">♦</div>
+          <div class="stat-label">Ruby</div>
+          <div class="stat-value" id="dash-ruby">4</div>
+          <div class="stat-sub">stones listed</div>
+        </div>
+        <div class="stat-card emerald">
+          <div class="stat-icon">▣</div>
+          <div class="stat-label">Emerald</div>
+          <div class="stat-value" id="dash-emerald">3</div>
+          <div class="stat-sub">stones listed</div>
+        </div>
+        <div class="stat-card sapphire">
+          <div class="stat-icon">◈</div>
+          <div class="stat-label">Sapphire</div>
+          <div class="stat-value" id="dash-sapphire">3</div>
+          <div class="stat-sub">stones listed</div>
+        </div>
+      </div>
+      <div class="stats-row" style="grid-template-columns: repeat(3,1fr); margin-bottom:0;">
+        <div class="stat-card paraiba">
+          <div class="stat-icon">◉</div>
+          <div class="stat-label">Paraiba Tourmaline</div>
+          <div class="stat-value" id="dash-paraiba">2</div>
+          <div class="stat-sub">stones listed</div>
+        </div>
+        <div class="stat-card gold">
+          <div class="stat-icon">✦</div>
+          <div class="stat-label">Blog Posts</div>
+          <div class="stat-value" id="dash-posts">3</div>
+          <div class="stat-sub">published articles</div>
+        </div>
+        <div class="stat-card gold">
+          <div class="stat-icon">€</div>
+          <div class="stat-label">Avg. Price</div>
+          <div class="stat-value" id="dash-avg">—</div>
+          <div class="stat-sub">across all stones</div>
+        </div>
+      </div>
+
+      <div style="margin-top:32px; display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+        <div class="table-card">
+          <div class="table-header">
+            <div class="table-header-title">Recent Stones</div>
+            <button class="btn btn-ghost btn-sm" onclick="showView('gems', document.querySelector('.nav-item:nth-child(4)'))">View All →</button>
+          </div>
+          <table>
+            <thead><tr>
+              <th>Stone</th><th>Type</th><th>Price</th>
+            </tr></thead>
+            <tbody id="dash-recent-gems"></tbody>
+          </table>
+        </div>
+        <div class="table-card">
+          <div class="table-header">
+            <div class="table-header-title">Recent Blog Posts</div>
+            <button class="btn btn-ghost btn-sm" onclick="showView('blog', document.querySelector('.nav-item:nth-child(6)'))">View All →</button>
+          </div>
+          <table>
+            <thead><tr>
+              <th>Title</th><th>Tag</th><th>Status</th>
+            </tr></thead>
+            <tbody id="dash-recent-posts"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── GEMS VIEW ── -->
+    <div class="view" id="view-gems">
+      <div class="table-card">
+        <div class="table-header">
+          <div class="table-header-title">All Gemstones</div>
+          <input class="search-input" type="text" placeholder="Search stones..." oninput="filterGemTable(this.value)" id="gemSearch">
+          <select class="select-sm" onchange="filterGemType(this.value)" id="gemTypeFilter">
+            <option value="">All Types</option>
+            <option value="ruby">Ruby</option>
+            <option value="emerald">Emerald</option>
+            <option value="sapphire">Sapphire</option>
+            <option value="paraiba">Paraiba Tourmaline</option>
+            <option value="semiprecious">Semi-Precious</option>
+          </select>
+          <button class="btn btn-primary btn-sm" onclick="openGemModal()">+ Add Stone</button>
+        </div>
+        <table>
+          <thead><tr>
+            <th>Stone</th>
+            <th>Type</th>
+            <th>Carat</th>
+            <th>Color</th>
+            <th>Origin</th>
+            <th>Treatment</th>
+            <th>IGI Cert.</th>
+            <th>Price</th>
+            <th>Stripe</th>
+            <th style="text-align:right;">Actions</th>
+          </tr></thead>
+          <tbody id="gemTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── BLOG VIEW ── -->
+    <div class="view" id="view-blog">
+      <div class="blog-grid" id="blogGrid"></div>
+    </div>
+
+    <!-- ── MESSAGES VIEW ── -->
+    <div class="view" id="view-messages">
+      <style>
+        .msg-list { display:flex; flex-direction:column; gap:2px; }
+        .msg-card {
+          background:var(--surface); border:1px solid var(--border);
+          border-radius:var(--radius); padding:20px 24px;
+          cursor:pointer; transition:all 0.15s;
+          display:grid; grid-template-columns:1fr auto;
+          gap:12px; align-items:start;
+        }
+        .msg-card:hover { background:var(--surface2); border-color:var(--border2); }
+        .msg-card.unread { border-left:3px solid #E05252; }
+        .msg-card.read { opacity:0.7; }
+        .msg-name { font-size:14px; font-weight:600; color:var(--text); margin-bottom:3px; }
+        .msg-subject { font-size:13px; color:var(--text-2); margin-bottom:6px; }
+        .msg-preview { font-size:12px; color:var(--text-3); line-height:1.5; }
+        .msg-meta { font-size:11px; color:var(--text-3); text-align:right; white-space:nowrap; }
+        .msg-email { font-size:11px; color:var(--gold); margin-top:4px; }
+        .unread-dot {
+          width:8px; height:8px; border-radius:50%;
+          background:#E05252; display:inline-block; margin-right:6px;
+          flex-shrink:0; margin-top:5px;
+        }
+
+        /* Detail modal */
+        .msg-detail-overlay {
+          position:fixed; inset:0; background:rgba(0,0,0,0.7);
+          backdrop-filter:blur(4px); z-index:200;
+          display:none; align-items:center; justify-content:center;
+        }
+        .msg-detail-overlay.open { display:flex; }
+        .msg-detail-box {
+          background:var(--surface); border:1px solid var(--border2);
+          border-radius:10px; width:560px; max-width:95vw;
+          max-height:88vh; overflow-y:auto;
+          box-shadow:0 40px 80px rgba(0,0,0,0.5);
+        }
+        .msg-detail-header {
+          padding:20px 24px; border-bottom:1px solid var(--border);
+          display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+        }
+        .msg-detail-body { padding:24px; }
+        .msg-detail-field { margin-bottom:16px; }
+        .msg-detail-label {
+          font-size:10px; font-weight:600; letter-spacing:0.12em;
+          text-transform:uppercase; color:var(--text-3); margin-bottom:5px;
+        }
+        .msg-detail-val { font-size:13px; color:var(--text); line-height:1.6; }
+        .msg-detail-message {
+          background:var(--surface2); border:1px solid var(--border);
+          border-radius:var(--radius); padding:16px;
+          font-size:13px; color:var(--text-2); line-height:1.7; white-space:pre-wrap;
+        }
+        .msg-actions { display:flex; gap:8px; margin-top:20px; }
+        .msg-empty { text-align:center; padding:80px 20px; color:var(--text-3); }
+        .msg-empty-icon { font-size:48px; margin-bottom:16px; opacity:0.2; }
+        .msg-stats { display:flex; gap:16px; margin-bottom:24px; }
+        .msg-stat {
+          background:var(--surface); border:1px solid var(--border);
+          border-radius:var(--radius); padding:14px 20px; flex:1; text-align:center;
+        }
+        .msg-stat-num { font-family:var(--serif); font-size:28px; color:var(--text); line-height:1; }
+        .msg-stat-label { font-size:10px; color:var(--text-3); letter-spacing:0.1em; text-transform:uppercase; margin-top:4px; }
+      </style>
+      <div id="msgStatsRow" class="msg-stats"></div>
+      <div class="msg-list" id="msgList"></div>
+    </div>
+
+    <!-- MESSAGE DETAIL MODAL -->
+    <div class="msg-detail-overlay" id="msgDetailOverlay">
+      <div class="msg-detail-box">
+        <div class="msg-detail-header">
+          <div>
+            <div style="font-family:var(--serif);font-size:20px;color:var(--text);" id="mdSubject"></div>
+            <div style="font-size:12px;color:var(--text-3);margin-top:4px;" id="mdDate"></div>
+          </div>
+          <button class="modal-close" onclick="closeMsgDetail()">✕</button>
+        </div>
+        <div class="msg-detail-body">
+          <div class="msg-detail-field">
+            <div class="msg-detail-label">From</div>
+            <div class="msg-detail-val" id="mdFrom"></div>
+          </div>
+          <div class="msg-detail-field">
+            <div class="msg-detail-label">Email</div>
+            <div class="msg-detail-val"><a id="mdEmail" href="#" style="color:var(--gold);"></a></div>
+          </div>
+          <div class="msg-detail-field" id="mdPhoneWrap" style="display:none;">
+            <div class="msg-detail-label">Phone</div>
+            <div class="msg-detail-val" id="mdPhone"></div>
+          </div>
+          <div class="msg-detail-field">
+            <div class="msg-detail-label">Message</div>
+            <div class="msg-detail-message" id="mdMessage"></div>
+          </div>
+          <div class="msg-actions">
+            <a id="mdReplyBtn" href="#" class="btn btn-primary btn-sm">✉ Reply via Email</a>
+            <button class="btn btn-danger btn-sm" id="mdDeleteBtn">🗑 Delete</button>
+            <button class="btn btn-ghost btn-sm" onclick="closeMsgDetail()">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ── ANALYTICS VIEW ── -->
+    <div class="view" id="view-analytics">
+      <style>
+        .a-grid { display: grid; gap: 14px; }
+        .a-stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+        .a-stat-card {
+          background: var(--surface); border: 1px solid var(--border);
+          border-radius: var(--radius); padding: 20px;
+          position: relative; overflow: hidden;
+        }
+        .a-stat-card::before {
+          content: ''; position: absolute; top: 0; left: 0;
+          width: 3px; height: 100%; background: var(--gold);
+        }
+        .a-stat-label {
+          font-size: 10px; font-weight: 600; letter-spacing: 0.12em;
+          text-transform: uppercase; color: var(--text-3);
+          margin-bottom: 6px;
+        }
+        .a-stat-num {
+          font-family: var(--serif); font-size: 32px; color: var(--text);
+          line-height: 1; font-weight: 400;
+        }
+        .a-stat-trend {
+          font-size: 11px; margin-top: 6px;
+          color: var(--success);
+        }
+        .a-stat-trend.down { color: var(--danger); }
+        .a-stat-icon {
+          position: absolute; top: 16px; right: 16px;
+          font-size: 20px; opacity: 0.2;
+        }
+
+        .a-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .a-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+
+        .a-card {
+          background: var(--surface); border: 1px solid var(--border);
+          border-radius: var(--radius); padding: 20px;
+        }
+        .a-card-title {
+          font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+          text-transform: uppercase; color: var(--text-2);
+          margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center;
+        }
+
+        /* Bar chart */
+        .a-chart { display: flex; align-items: flex-end; gap: 4px; height: 180px; padding: 12px 0; }
+        .a-chart-bar {
+          flex: 1; background: linear-gradient(180deg, var(--gold) 0%, rgba(184,150,12,0.3) 100%);
+          border-radius: 3px 3px 0 0; min-height: 2px;
+          position: relative; transition: opacity 0.2s; cursor: pointer;
+        }
+        .a-chart-bar:hover { opacity: 0.85; }
+        .a-chart-bar::after {
+          content: attr(data-val);
+          position: absolute; top: -22px; left: 50%; transform: translateX(-50%);
+          font-size: 10px; color: var(--text-2); white-space: nowrap;
+          opacity: 0; transition: opacity 0.2s;
+        }
+        .a-chart-bar:hover::after { opacity: 1; }
+        .a-chart-labels {
+          display: flex; gap: 4px; margin-top: 6px;
+          font-size: 9px; color: var(--text-3); letter-spacing: 0.04em;
+        }
+        .a-chart-labels span { flex: 1; text-align: center; }
+
+        /* Country/page list */
+        .a-list { display: flex; flex-direction: column; gap: 0; }
+        .a-list-item {
+          display: grid; grid-template-columns: 24px 1fr auto;
+          gap: 12px; align-items: center;
+          padding: 10px 0; border-bottom: 1px solid var(--border);
+          font-size: 13px;
+        }
+        .a-list-item:last-child { border-bottom: none; }
+        .a-list-flag { font-size: 18px; }
+        .a-list-name { color: var(--text); }
+        .a-list-bar-wrap {
+          display: grid; grid-template-columns: 1fr 60px;
+          gap: 12px; align-items: center;
+        }
+        .a-list-bar {
+          height: 6px; background: var(--surface2); border-radius: 3px;
+          overflow: hidden; position: relative;
+        }
+        .a-list-bar-fill {
+          height: 100%; background: var(--gold); border-radius: 3px;
+        }
+        .a-list-val {
+          font-family: var(--mono, monospace); font-size: 12px;
+          color: var(--text-2); text-align: right;
+        }
+
+        .a-empty {
+          text-align: center; padding: 60px 20px;
+          color: var(--text-3); font-size: 13px;
+        }
+        .a-empty-icon { font-size: 48px; opacity: 0.2; margin-bottom: 12px; }
+
+        .a-filter-bar {
+          display: flex; gap: 6px; margin-bottom: 14px;
+          background: var(--surface); padding: 4px; border-radius: var(--radius);
+          border: 1px solid var(--border); width: fit-content;
+        }
+        .a-filter-btn {
+          padding: 6px 14px; background: none; border: none;
+          font-family: var(--sans); font-size: 11px; font-weight: 600;
+          letter-spacing: 0.06em; text-transform: uppercase;
+          color: var(--text-3); cursor: pointer; border-radius: 3px;
+          transition: all 0.15s;
+        }
+        .a-filter-btn.active {
+          background: var(--ink-bg, var(--text)); color: var(--surface);
+        }
+
+        @media (max-width: 1100px) {
+          .a-stats-row { grid-template-columns: 1fr 1fr; }
+          .a-row-2, .a-row-3 { grid-template-columns: 1fr; }
+        }
+      </style>
+
+      <div class="a-filter-bar">
+        <button class="a-filter-btn active" onclick="setAnalyticsRange('7', this)">7 Days</button>
+        <button class="a-filter-btn" onclick="setAnalyticsRange('30', this)">30 Days</button>
+        <button class="a-filter-btn" onclick="setAnalyticsRange('90', this)">90 Days</button>
+        <button class="a-filter-btn" onclick="setAnalyticsRange('all', this)">All Time</button>
+      </div>
+
+      <!-- GA4 Setup Notice -->
+      <div id="ga4Notice" style="background:linear-gradient(135deg,rgba(184,150,12,0.08),rgba(212,175,55,0.04));border:1px solid rgba(212,175,55,0.25);border-radius:var(--radius);padding:18px 22px;margin-bottom:14px;display:flex;align-items:center;gap:14px;">
+        <div style="font-size:24px;">🌐</div>
+        <div style="flex:1;">
+          <div style="font-weight:600;color:var(--text);margin-bottom:3px;">Want global analytics across all visitors?</div>
+          <div style="font-size:12px;color:var(--text-3);line-height:1.5;">
+            This dashboard shows visits from this device. To see worldwide visitor data, install Google Analytics 4 — free and takes 3 minutes. <a href="https://analytics.google.com" target="_blank" style="color:var(--gold);">Get your Measurement ID</a>, then edit <code style="background:var(--surface2);padding:2px 6px;border-radius:3px;font-size:11px;">ga4.js</code> on your site.
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="document.getElementById('ga4Notice').style.display='none'" style="font-size:14px;">✕</button>
+      </div>
+
+      <div class="a-grid">
+        <!-- Top stats -->
+        <div class="a-stats-row" id="aStatsRow"></div>
+
+        <!-- Visitor chart -->
+        <div class="a-card">
+          <div class="a-card-title">
+            <span>Visitors Over Time</span>
+            <span style="font-size:10px;color:var(--text-3);font-weight:400;text-transform:none;letter-spacing:0;" id="aChartRange"></span>
+          </div>
+          <div class="a-chart" id="aChart"></div>
+          <div class="a-chart-labels" id="aChartLabels"></div>
+        </div>
+
+        <!-- Two columns: countries + pages -->
+        <div class="a-row-2">
+          <div class="a-card">
+            <div class="a-card-title">🌍 Top Countries</div>
+            <div class="a-list" id="aCountries"></div>
+          </div>
+          <div class="a-card">
+            <div class="a-card-title">📄 Top Pages</div>
+            <div class="a-list" id="aPages"></div>
+          </div>
+        </div>
+
+        <!-- Three columns: devices, browsers, languages -->
+        <div class="a-row-3">
+          <div class="a-card">
+            <div class="a-card-title">📱 Devices</div>
+            <div class="a-list" id="aDevices"></div>
+          </div>
+          <div class="a-card">
+            <div class="a-card-title">🌐 Browsers</div>
+            <div class="a-list" id="aBrowsers"></div>
+          </div>
+          <div class="a-card">
+            <div class="a-card-title">🗣 Languages</div>
+            <div class="a-list" id="aLanguages"></div>
+          </div>
+        </div>
+
+        <!-- Referrers + Recent activity -->
+        <div class="a-row-2">
+          <div class="a-card">
+            <div class="a-card-title">↗ Top Referrers</div>
+            <div class="a-list" id="aReferrers"></div>
+          </div>
+          <div class="a-card">
+            <div class="a-card-title">⏱ Recent Activity</div>
+            <div class="a-list" id="aRecent" style="max-height:280px;overflow-y:auto;"></div>
+          </div>
+        </div>
+
+        <!-- Reset -->
+        <div style="text-align:right;">
+          <button class="btn btn-ghost btn-sm" onclick="resetAnalytics()" style="font-size:10px;color:var(--text-3);">Reset Analytics Data</button>
+        </div>
+      </div>
+    </div>
+      <div class="table-card" style="overflow:hidden; height:calc(100vh - 140px);">
+        <div class="table-header" style="border-bottom:1px solid var(--border);">
+          <div class="table-header-title">🌐 Live Site Preview</div>
+          <a href="index.html" target="_blank" class="btn btn-ghost btn-sm">Open in New Tab ↗</a>
+        </div>
+        <iframe src="index.html" style="width:100%; height:calc(100% - 57px); border:none; transform-origin:top left;" id="previewFrame"></iframe>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</main>
+
+<!-- ── GEM MODAL ── -->
+<div class="modal-overlay" id="gemModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="gemModalTitle">Add New Stone</div>
+      <button class="modal-close" onclick="closeModal('gemModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+
+        <div class="field">
+          <label>Sub-title / Cut</label>
+          <input type="text" id="f-sub" placeholder="e.g. Burma · Round Brilliant">
+        </div>
+        <div class="field">
+          <label>Type</label>
+          <select id="f-type">
+            <option value="ruby">Ruby</option>
+            <option value="emerald">Emerald</option>
+            <option value="sapphire">Sapphire</option>
+            <option value="paraiba">Paraiba Tourmaline</option>
+            <option value="semiprecious">Semi-Precious</option>
+          </select>
+        </div>
+
+        <hr class="divider form-full">
+
+        <div class="field">
+          <label>Carat Weight</label>
+          <input type="number" id="f-ct" step="0.01" placeholder="e.g. 2.47">
+        </div>
+        <div class="field">
+          <label>Color Description</label>
+          <input type="text" id="f-color" placeholder="e.g. Vivid Red">
+        </div>
+        <div class="field">
+          <label>Clarity</label>
+          <select id="f-clarity">
+            <option>Transparent</option>
+            <option>Semi-Transparent</option>
+            <option>Translucent</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Origin</label>
+          <input type="text" id="f-origin" placeholder="e.g. Myanmar, Kashmir...">
+        </div>
+        <div class="field">
+          <label>Treatment</label>
+          <select id="f-treat">
+            <option value="Unheated">Unheated</option>
+            <option value="Heat">Heat Treated</option>
+            <option value="Oil Treatment">Oil Treatment</option>
+            <option value="No Oil">No Oil</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>IGI Certificate No.</label>
+          <input type="text" id="f-cert" placeholder="e.g. LG4201234">
+        </div>
+
+        <hr class="divider form-full">
+
+        <div class="field">
+          <label>Price (EUR €)</label>
+          <input type="number" id="f-price" placeholder="e.g. 18400">
+        </div>
+        <div class="field">
+          <label>Availability</label>
+          <select id="f-sold">
+            <option value="0">Available</option>
+            <option value="1">Sold</option>
+          </select>
+        </div>
+
+        <div class="field form-full">
+          <label>Stripe Payment Link
+            <span style="color:var(--text-3);font-weight:400;text-transform:none;letter-spacing:0;">
+              — Stripe Dashboard → Payment Links → Create → Copy URL
+            </span>
+          </label>
+          <input type="url" id="f-stripe-link" placeholder="https://buy.stripe.com/...">
+          <div style="margin-top:6px;font-size:11px;color:var(--text-3);display:flex;align-items:center;gap:6px;">
+            <span style="color:var(--gold);">ℹ</span>
+            Her taş için Stripe Dashboard'dan ayrı bir Payment Link oluşturun ve URL'i buraya yapıştırın.
+          </div>
+        </div>
+
+        <hr class="divider form-full">
+
+        <div class="field form-full">
+          <label>Stone Images <span style="color:var(--text-3);font-weight:400;text-transform:none;letter-spacing:0;">(max 9 photos)</span></label>
+          <div class="img-upload-area" id="imgUploadArea" onclick="document.getElementById('f-images').click()">
+            <input type="file" id="f-images" accept="image/*" multiple style="display:none" onchange="handleImageUpload(this)">
+            <div class="img-upload-placeholder" id="imgPlaceholder">
+              <div style="font-size:28px;margin-bottom:8px;opacity:0.4;">📷</div>
+              <div style="font-size:13px;color:var(--text-2);font-weight:500;">Click to upload images</div>
+              <div style="font-size:11px;color:var(--text-3);margin-top:4px;">JPG, PNG, WEBP · Max 9 photos</div>
+            </div>
+          </div>
+          <div class="img-grid" id="imgGrid"></div>
+          <div style="font-size:11px;color:var(--text-3);margin-top:6px;" id="imgCount"></div>
+        </div>
+
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('gemModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveGem()">Save Stone</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── BLOG MODAL ── -->
+<div class="modal-overlay" id="blogModal">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <div class="modal-title" id="blogModalTitle">New Blog Post</div>
+      <button class="modal-close" onclick="closeModal('blogModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid" style="margin-bottom:16px;">
+        <div class="field form-full">
+          <label>Post Title</label>
+          <input type="text" id="b-title" placeholder="e.g. Paraiba Tourmaline Prices Surge 40% in Q1 2025">
+        </div>
+        <div class="field">
+          <label>Tag / Category</label>
+          <select id="b-tag">
+            <option>Market Report</option>
+            <option>Education</option>
+            <option>IGI Update</option>
+            <option>Company News</option>
+            <option>Stone Spotlight</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Status</label>
+          <select id="b-status">
+            <option value="published">Published</option>
+            <option value="draft">Draft</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Gem Theme</label>
+          <select id="b-gem">
+            <option value="paraiba">Paraiba Tourmaline (Teal)</option>
+            <option value="ruby">Ruby (Red)</option>
+            <option value="emerald">Emerald (Green)</option>
+            <option value="sapphire">Sapphire (Blue)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Read Time</label>
+          <input type="text" id="b-read" placeholder="e.g. 5 min read">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Excerpt</label>
+        <textarea id="b-excerpt" rows="2" placeholder="Short summary shown on the blog card..."></textarea>
+      </div>
+
+      <div style="margin-top:16px;">
+        <div style="font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:6px;">Body Content</div>
+        <div class="editor-toolbar">
+          <button class="toolbar-btn" onclick="fmt('bold')" title="Bold"><b>B</b></button>
+          <button class="toolbar-btn" onclick="fmt('italic')" title="Italic"><i>I</i></button>
+          <button class="toolbar-btn" onclick="fmt('underline')" title="Underline"><u>U</u></button>
+          <div class="toolbar-sep"></div>
+          <button class="toolbar-btn" onclick="fmt('formatBlock','h2')" title="Heading">H2</button>
+          <button class="toolbar-btn" onclick="fmt('formatBlock','h3')" title="Subheading">H3</button>
+          <button class="toolbar-btn" onclick="fmt('formatBlock','p')" title="Paragraph">¶</button>
+          <div class="toolbar-sep"></div>
+          <button class="toolbar-btn" onclick="fmt('insertUnorderedList')" title="Bullet list">• List</button>
+          <button class="toolbar-btn" onclick="fmt('insertOrderedList')" title="Numbered list">1. List</button>
+          <div class="toolbar-sep"></div>
+          <button class="toolbar-btn" onclick="fmt('justifyLeft')">⬛</button>
+          <button class="toolbar-btn" onclick="fmt('justifyCenter')">▣</button>
+          <div class="toolbar-sep"></div>
+          <button class="toolbar-btn" onclick="clearEditor()" title="Clear" style="color:var(--danger);">✕ Clear</button>
+        </div>
+        <div class="editor-area" id="blogEditor" contenteditable="true"
+          data-placeholder="Write your article here...">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('blogModal')">Cancel</button>
+      <button class="btn btn-ghost" onclick="savePost('draft')">Save as Draft</button>
+      <button class="btn btn-primary" onclick="savePost('published')">Publish</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-box">
+    <div class="confirm-icon">⚠️</div>
+    <div class="confirm-title" id="confirmTitle">Are you sure?</div>
+    <div class="confirm-desc" id="confirmDesc">This action cannot be undone.</div>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost" onclick="closeConfirm()">Cancel</button>
+      <button class="btn btn-danger" id="confirmBtn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ── STORAGE KEYS ──
+const LS_GEMS  = 'nn_gems';
+const LS_POSTS = 'nn_posts';
+const LS_GEM_ID  = 'nn_next_gem_id';
+const LS_POST_ID = 'nn_next_post_id';
+
+// ── GEM TYPE LABELS ──
+const PILL_LABEL = {
+  ruby: 'Ruby', emerald: 'Emerald', sapphire: 'Sapphire',
+  paraiba: 'Paraiba Tourmaline', semiprecious: 'Semi-Precious',
+};
+
+// ── DEFAULT DATA ──
+const DEFAULT_GEMS = [
+  { id:1, type:'ruby',    name:'Pigeon Blood Ruby',     sub:'Burma · Round Brilliant',  ct:2.47, color:'Vivid Red',        clarity:'Transparent',      origin:'Myanmar',    treat:'Unheated',  cert:'LG4201234', price:18400, sold:false, images:[] },
+  { id:2, type:'ruby',    name:'Deep Red Ruby',          sub:'Thailand · Cushion Cut',   ct:5.21, color:'Deep Red',         clarity:'Semi-Transparent', origin:'Thailand',   treat:'Heat',      cert:'LG4209876', price:9800,  sold:false, images:[] },
+  { id:3, type:'ruby',    name:'Vivid Ruby',             sub:'Mozambique · Oval',        ct:1.88, color:'Vivid Red',        clarity:'Transparent',      origin:'Mozambique', treat:'Unheated',  cert:'LG4218765', price:12600, sold:false, images:[] },
+  { id:4, type:'ruby',    name:'Star Ruby',              sub:'Sri Lanka · Cabochon',     ct:8.40, color:'Purplish Red',     clarity:'Translucent',      origin:'Sri Lanka',  treat:'Unheated',  cert:'LG4223456', price:7200,  sold:false, images:[] },
+  { id:5, type:'emerald', name:'Vivid Green Emerald',    sub:'Colombia · Emerald Cut',   ct:3.12, color:'Vivid Green',      clarity:'Transparent',      origin:'Colombia',   treat:'Oil Treatment', cert:'LG4287651', price:24700, sold:false, images:[] },
+  { id:6, type:'emerald', name:'Royal Green Emerald',    sub:'Zambia · Pear',            ct:4.55, color:'Deep Green',       clarity:'Semi-Transparent', origin:'Zambia',     treat:'Oil Treatment', cert:'LG4291234', price:18900, sold:false, images:[] },
+  { id:7, type:'emerald', name:'Muzo Emerald',           sub:'Colombia · Oval',          ct:2.30, color:'Vivid Green',      clarity:'Transparent',      origin:'Colombia',   treat:'No Oil',    cert:'LG4265432', price:31200, sold:false, images:[] },
+  { id:8, type:'sapphire',name:'Royal Blue Sapphire',    sub:'Kashmir · Oval',           ct:4.56, color:'Royal Blue',       clarity:'Transparent',      origin:'Kashmir',    treat:'Unheated',  cert:'LG4287654', price:52000, sold:false, images:[] },
+  { id:9, type:'sapphire',name:'Cornflower Sapphire',    sub:'Sri Lanka · Pear',         ct:2.94, color:'Cornflower Blue',  clarity:'Transparent',      origin:'Sri Lanka',  treat:'Unheated',  cert:'LG4254321', price:16500, sold:false, images:[] },
+  { id:10,type:'sapphire',name:'Padparadscha Sapphire',  sub:'Sri Lanka · Cushion',      ct:1.62, color:'Pink-Orange',      clarity:'Semi-Transparent', origin:'Sri Lanka',  treat:'Unheated',  cert:'LG4298765', price:28400, sold:false, images:[] },
+  { id:11,type:'paraiba', name:'Neon Paraiba Tourmaline',           sub:'Brazil · Cushion',         ct:1.83, color:'Neon Blue-Green',  clarity:'Transparent',      origin:'Brazil',     treat:'Unheated',  cert:'LG4312345', price:34200, sold:false, images:[] },
+  { id:12,type:'paraiba', name:'Electric Paraiba Tourmaline',       sub:'Mozambique · Oval',        ct:2.44, color:'Vivid Blue-Green', clarity:'Transparent',      origin:'Mozambique', treat:'Unheated',  cert:'LG4334567', price:41800, sold:false, images:[] },
+];
+
+const DEFAULT_POSTS = [
+  { id:1, title:'Paraiba Tourmaline Prices Surge 40% in Q1 2025 as Supply Tightens', tag:'Market Report', status:'published', gem:'paraiba', excerpt:'Brazilian Paraiba production has fallen to record lows as primary mines near depletion, driving unprecedented demand among collectors and investors.', read:'5 min read', body:'<p>The Paraiba tourmaline market has experienced remarkable turbulence in the first quarter of 2025...</p>', date:'April 18, 2025' },
+  { id:2, title:"Understanding Pigeon Blood: The Ruby Grade That Commands a Premium", tag:'Education', status:'published', gem:'ruby', excerpt:'A deep dive into what makes a ruby qualify for the coveted Pigeon Blood designation and why it matters for value.', read:'4 min read', body:'<p>Among all ruby grades, "Pigeon Blood" stands as the pinnacle of desirability...</p>', date:'April 10, 2025' },
+  { id:3, title:'IGI Launches New Origin Determination Standard for Colombian Emeralds', tag:'IGI Update', status:'published', gem:'emerald', excerpt:'The new protocol uses advanced spectroscopic analysis to more accurately distinguish Colombian versus Zambian origin emeralds.', read:'3 min read', body:'<p>In a landmark development for the gemological community, IGI has announced...</p>', date:'March 28, 2025' },
+];
+
+// ── DATA STORE ──
+let GEMS  = [];
+let POSTS = [];
+let nextGemId  = 13;
+let nextPostId = 4;
+let editingGemId  = null;
+let editingPostId = null;
+let confirmCallback = null;
+
+// ── STORAGE HELPERS ──
+function loadData() {
+  try {
+    const storedGems = localStorage.getItem(LS_GEMS);
+    const storedPosts = localStorage.getItem(LS_POSTS);
+    GEMS  = storedGems  ? JSON.parse(storedGems)  : DEFAULT_GEMS;
+    POSTS = storedPosts ? JSON.parse(storedPosts) : DEFAULT_POSTS;
+    // Ensure images array always valid
+    GEMS = GEMS.map(g => ({ ...g, images: Array.isArray(g.images) ? g.images : [] }));
+    nextGemId  = parseInt(localStorage.getItem(LS_GEM_ID))  || (Math.max(0, ...GEMS.map(g=>g.id))  + 1);
+    nextPostId = parseInt(localStorage.getItem(LS_POST_ID)) || (Math.max(0, ...POSTS.map(p=>p.id)) + 1);
+    // If first run, seed localStorage with defaults
+    if (!storedGems)  localStorage.setItem(LS_GEMS,  JSON.stringify(GEMS));
+    if (!storedPosts) localStorage.setItem(LS_POSTS, JSON.stringify(POSTS));
+  } catch(e) {
+    console.error('loadData error:', e);
+    GEMS  = DEFAULT_GEMS;
+    POSTS = DEFAULT_POSTS;
+    nextGemId  = 13;
+    nextPostId = 4;
+  }
+}
+
+function persistGems() {
+  try {
+    localStorage.setItem(LS_GEMS, JSON.stringify(GEMS));
+    localStorage.setItem(LS_GEM_ID, nextGemId);
+    adminChannel.postMessage({ type: 'GEMS_UPDATED', data: GEMS });
+  } catch(e) {
+    // Quota exceeded — re-compress images further and retry once
+    try {
+      const recompressed = GEMS.map(g => ({
+        ...g,
+        images: (g.images || []).map(img => {
+          if (!img.dataUrl) return img;
+          const el = document.createElement('canvas');
+          const image = new Image();
+          image.src = img.dataUrl;
+          el.width = Math.min(image.width || 800, 800);
+          el.height = Math.min(image.height || 800, 800);
+          el.getContext('2d').drawImage(image, 0, 0, el.width, el.height);
+          return { ...img, dataUrl: el.toDataURL('image/jpeg', 0.6) };
+        })
+      }));
+      localStorage.setItem(LS_GEMS, JSON.stringify(recompressed));
+      localStorage.setItem(LS_GEM_ID, nextGemId);
+      adminChannel.postMessage({ type: 'GEMS_UPDATED', data: GEMS });
+    } catch(e2) {
+      // Last resort: save without images
+      const noImages = GEMS.map(g => ({ ...g, images: [] }));
+      localStorage.setItem(LS_GEMS, JSON.stringify(noImages));
+      toast('Resimler çok büyük — küçük boyutlu resimler kullanın', 'error');
+    }
+  }
+}
+
+function persistPosts() {
+  localStorage.setItem(LS_POSTS, JSON.stringify(POSTS));
+  localStorage.setItem(LS_POST_ID, nextPostId);
+  adminChannel.postMessage({ type: 'POSTS_UPDATED', data: POSTS });
+}
+
+// ── REALTIME BROADCAST ──
+const adminChannel = new BroadcastChannel('nn_sync');
+
+// ── NAVIGATION ──
+function showView(name, btn) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  if (btn) btn.classList.add('active');
+
+  const titles = {
+    dashboard: 'Dashboard <span>Overview</span>',
+    gems: 'Gemstones <span>Inventory</span>',
+    blog: 'News & <span>Blog</span>',
+    messages: 'Customer <span>Messages</span>',
+    analytics: 'Site <span>Analytics</span>',
+    preview: 'Site <span>Preview</span>',
+  };
+  document.getElementById('topbarTitle').innerHTML = titles[name] || name;
+
+  const actions = {
+    dashboard: '',
+    gems: `
+      <button class="btn btn-ghost btn-sm" onclick="exportStonesJSON()" title="Download stones.json — replace data/stones.json on your site">⬇ Export JSON</button>
+      <button class="btn btn-primary btn-sm" onclick="openGemModal()">+ New Stone</button>
+    `,
+    blog: `<button class="btn btn-primary btn-sm" onclick="openBlogModal()">+ New Post</button>`,
+    messages: '',
+    analytics: '',
+    preview: '',
+  };
+  document.getElementById('topbarActions').innerHTML = actions[name] || '';
+
+  if (name === 'dashboard') renderDashboard();
+  if (name === 'gems') renderGemTable(GEMS);
+  if (name === 'blog') renderBlog();
+  if (name === 'messages') renderMessages();
+  if (name === 'analytics') renderAnalytics();
+}
+
+// ── DASHBOARD ──
+function renderDashboard() {
+  const counts = { ruby:0, emerald:0, sapphire:0, paraiba:0 };
+  GEMS.forEach(g => counts[g.type]++);
+  document.getElementById('dash-total').textContent = GEMS.length;
+  document.getElementById('dash-ruby').textContent = counts.ruby;
+  document.getElementById('dash-emerald').textContent = counts.emerald;
+  document.getElementById('dash-sapphire').textContent = counts.sapphire;
+  document.getElementById('dash-paraiba').textContent = counts.paraiba;
+  document.getElementById('dash-posts').textContent = POSTS.filter(p=>p.status==='published').length;
+  const avg = GEMS.length ? Math.round(GEMS.reduce((s,g)=>s+g.price,0)/GEMS.length) : 0;
+  document.getElementById('dash-avg').textContent = avg ? '€'+avg.toLocaleString() : '—';
+  document.getElementById('gemBadge').textContent = GEMS.length;
+  document.getElementById('blogBadge').textContent = POSTS.length;
+
+  // Recent gems
+  const rg = document.getElementById('dash-recent-gems');
+  rg.innerHTML = GEMS.slice(-5).reverse().map(g => `
+    <tr>
+      <td><div class="gem-row-name">${g.name}</div><div class="gem-row-sub">${g.ct} ct</div></td>
+      <td><span class="type-pill pill-${g.type}">${g.type === 'semiprecious' ? 'Semi-Precious' : g.type.charAt(0).toUpperCase()+g.type.slice(1)}</span></td>
+      <td style="color:var(--text)">€${g.price.toLocaleString()}</td>
+    </tr>`).join('');
+
+  // Recent posts
+  const rp = document.getElementById('dash-recent-posts');
+  rp.innerHTML = POSTS.slice(-3).reverse().map(p => `
+    <tr>
+      <td style="max-width:200px;"><div class="gem-row-name" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.title}</div></td>
+      <td style="color:var(--gold);font-size:11px;">${p.tag}</td>
+      <td><span class="blog-card-status ${p.status==='published'?'status-published':'status-draft'}">${p.status}</span></td>
+    </tr>`).join('');
+}
+
+// ── GEM TABLE ──
+function renderGemTable(data) {
+  const TREAT_CLASS = { 'Unheated':'treat-unheated','Heat':'treat-heated','Oil Treatment':'treat-minor','No Oil':'treat-nooil' };
+  const tbody = document.getElementById('gemTableBody');
+  if (!data.length) {
+    tbody.innerHTML = `<tr><td colspan="9"><div class="empty-state"><div class="empty-state-icon">◆</div><div class="empty-state-title">No stones found</div></div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = data.map(g => `
+    <tr style="${g.sold ? 'opacity:0.65;' : ''}">
+      <td>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="position:relative;width:40px;height:40px;border-radius:4px;overflow:hidden;background:var(--surface3);border:1px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;">
+            ${g.images && g.images.length > 0
+              ? `<img src="${g.images[0].dataUrl}" style="width:100%;height:100%;object-fit:cover;">`
+              : `<span style="font-size:16px;opacity:0.3;">◆</span>`}
+            ${g.sold ? `<div style="position:absolute;inset:0;background:rgba(0,0,0,0.55);display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:800;color:#fff;letter-spacing:0.1em;">SOLD</div>` : ''}
+          </div>
+          <div>
+            <div class="gem-row-name" style="${g.sold ? 'text-decoration:line-through;color:var(--text-3);' : ''}">${g.name}</div>
+            <div class="gem-row-sub">${g.sub}${g.images && g.images.length > 0 ? ` · <span style="color:var(--gold)">📷 ${g.images.length}</span>` : ''}</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="type-pill pill-${g.type}">${g.type === 'semiprecious' ? 'Semi-Precious' : g.type.charAt(0).toUpperCase()+g.type.slice(1)}</span></td>
+      <td>${g.ct} ct</td>
+      <td>${g.color}</td>
+      <td>${g.origin}</td>
+      <td><span class="treat-dot ${TREAT_CLASS[g.treat]||''}">${g.treat}</span></td>
+      <td style="font-size:11px;color:var(--text-3);">${g.cert}</td>
+      <td>
+        ${g.sold
+          ? `<span style="font-size:11px;font-weight:700;letter-spacing:0.1em;color:var(--danger);text-transform:uppercase;">Sold</span>`
+          : `<span style="color:var(--text);font-weight:500;">€${g.price.toLocaleString()}</span>`}
+      </td>
+      <td>
+        ${g.stripeLink
+          ? `<a href="${g.stripeLink}" target="_blank" style="display:inline-flex;align-items:center;gap:4px;font-size:10px;background:rgba(99,91,255,0.15);color:#635BFF;padding:3px 9px;border-radius:3px;font-weight:600;text-decoration:none;border:1px solid rgba(99,91,255,0.25);" title="${g.stripeLink}">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="#635BFF"><path d="M13.6 5.2c-.5-1.8-2.1-3.2-4-3.2-2.4 0-4.3 1.9-4.3 4.3 0 .4.1.8.2 1.2C3.5 7.8 2 9.5 2 11.5c0 2.5 2 4.5 4.5 4.5h11c2.2 0 4-1.8 4-4 0-2.1-1.6-3.8-3.6-4l-.3-2.8z"/></svg>
+              Stripe ✓
+            </a>`
+          : `<span style="font-size:10px;color:var(--text-3);">— no link</span>`
+        }
+      </td>
+      <td>
+        <div class="row-actions">
+          <button class="icon-btn" onclick="openGemModal(${g.id})" title="Edit">✎</button>
+          <button class="icon-btn delete" onclick="deleteGem(${g.id})" title="Delete">🗑</button>
+        </div>
+      </td>
+    </tr>`).join('');
+}
+
+let gemFilterType = '';
+let gemFilterSearch = '';
+
+function filterGemTable(q) {
+  gemFilterSearch = q.toLowerCase();
+  applyGemFilters();
+}
+function filterGemType(type) {
+  gemFilterType = type;
+  applyGemFilters();
+}
+function applyGemFilters() {
+  let data = GEMS;
+  if (gemFilterType) data = data.filter(g => g.type === gemFilterType);
+  if (gemFilterSearch) data = data.filter(g =>
+    g.name.toLowerCase().includes(gemFilterSearch) ||
+    g.origin.toLowerCase().includes(gemFilterSearch) ||
+    g.cert.toLowerCase().includes(gemFilterSearch)
+  );
+  renderGemTable(data);
+}
+
+// ── IMAGE UPLOAD ──
+let currentImages = []; // { dataUrl, name }
+const MAX_IMAGES = 9;
+
+function compressImage(file, maxW, maxH, quality) {
+  return new Promise(resolve => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width, h = img.height;
+        const ratio = Math.min(maxW / w, maxH / h, 1);
+        w = Math.round(w * ratio);
+        h = Math.round(h * ratio);
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        resolve({ dataUrl: canvas.toDataURL('image/jpeg', quality), name: file.name });
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function handleImageUpload(input) {
+  const files = Array.from(input.files);
+  const remaining = MAX_IMAGES - currentImages.length;
+  if (!remaining) { toast('Maximum 9 images allowed', 'error'); return; }
+  const toLoad = files.slice(0, remaining);
+
+  Promise.all(toLoad.map(f => compressImage(f, 1600, 1600, 0.82)))
+    .then(compressed => {
+      compressed.forEach(img => currentImages.push(img));
+      renderImageGrid();
+    })
+    .catch(() => toast('Error reading images', 'error'));
+
+  input.value = '';
+}
+
+function renderImageGrid() {
+  const grid = document.getElementById('imgGrid');
+  const placeholder = document.getElementById('imgPlaceholder');
+  const area = document.getElementById('imgUploadArea');
+  const count = document.getElementById('imgCount');
+
+  if (currentImages.length === 0) {
+    area.classList.add('visible');
+    placeholder.style.display = 'block';
+    grid.innerHTML = '';
+    count.textContent = '';
+    return;
+  }
+
+  area.classList.remove('visible');
+  placeholder.style.display = 'none';
+
+  const canAddMore = currentImages.length < MAX_IMAGES;
+  count.textContent = `${currentImages.length} / ${MAX_IMAGES} · İlk resim kapak · Sürükleyerek sırala`;
+
+  // Build thumbnails
+  grid.innerHTML = currentImages.map((img, i) => `
+    <div class="img-thumb" id="thumb-${i}"
+      draggable="true"
+      data-index="${i}"
+      ondragstart="imgDragStart(event, ${i})"
+      ondragover="imgDragOver(event)"
+      ondragenter="imgDragEnter(event)"
+      ondragleave="imgDragLeave(event)"
+      ondrop="imgDrop(event, ${i})"
+      ondragend="imgDragEnd(event)">
+      <img src="${img.dataUrl}" alt="${img.name}" onclick="openLightbox(${i})" draggable="false">
+      ${i === 0 ? '<div class="img-thumb-main">Cover</div>' : ''}
+      <div class="img-thumb-overlay">
+        <button class="img-thumb-btn view" onclick="openLightbox(${i})" title="Büyüt">🔍</button>
+        <button class="img-thumb-btn del"  onclick="removeImage(${i})" title="Sil">✕</button>
+      </div>
+      <div class="img-drag-hint">⠿</div>
+    </div>
+  `).join('') + (canAddMore ? `
+    <div class="img-add-more" onclick="document.getElementById('f-images').click()">
+      <span>+</span>Fotoğraf Ekle
+    </div>
+  ` : '');
+}
+
+// ── DRAG TO REORDER ──
+let dragSrcIndex = null;
+
+function imgDragStart(e, idx) {
+  dragSrcIndex = idx;
+  e.dataTransfer.effectAllowed = 'move';
+  e.currentTarget.style.opacity = '0.4';
+}
+
+function imgDragOver(e) {
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'move';
+}
+
+function imgDragEnter(e) {
+  e.currentTarget.classList.add('img-drag-over');
+}
+
+function imgDragLeave(e) {
+  e.currentTarget.classList.remove('img-drag-over');
+}
+
+function imgDrop(e, targetIdx) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('img-drag-over');
+  if (dragSrcIndex === null || dragSrcIndex === targetIdx) return;
+
+  // Reorder
+  const moved = currentImages.splice(dragSrcIndex, 1)[0];
+  currentImages.splice(targetIdx, 0, moved);
+  dragSrcIndex = null;
+  renderImageGrid();
+  toast('Resim sırası güncellendi — ilk resim kapak oldu', 'success');
+}
+
+function imgDragEnd(e) {
+  dragSrcIndex = null;
+  document.querySelectorAll('.img-thumb').forEach(t => {
+    t.style.opacity = '1';
+    t.classList.remove('img-drag-over');
+  });
+}
+
+// ── LIGHTBOX ──
+let lbIndex = 0;
+
+function openLightbox(idx) {
+  lbIndex = idx;
+  document.getElementById('imgLightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  renderLightbox();
+}
+
+function closeLightbox() {
+  document.getElementById('imgLightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function lbNav(dir) {
+  lbIndex = (lbIndex + dir + currentImages.length) % currentImages.length;
+  renderLightbox();
+}
+
+function renderLightbox() {
+  const img = currentImages[lbIndex];
+  if (!img) return;
+  const el = document.getElementById('lbImg');
+  el.style.opacity = '0';
+  el.src = img.dataUrl;
+  el.onload = () => { el.style.opacity = '1'; el.style.transition = 'opacity 0.2s'; };
+  document.getElementById('lbCounter').textContent = `${lbIndex + 1} / ${currentImages.length}`;
+}
+
+document.addEventListener('keydown', e => {
+  const lb = document.getElementById('imgLightbox');
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'ArrowLeft')  lbNav(-1);
+  if (e.key === 'ArrowRight') lbNav(1);
+  if (e.key === 'Escape')     closeLightbox();
+});
+
+function removeImage(idx) {
+  currentImages.splice(idx, 1);
+  renderImageGrid();
+}
+
+// Drag & drop support
+function setupImageDrop() {
+  const area = document.getElementById('imgUploadArea');
+  area.addEventListener('dragover', e => { e.preventDefault(); area.classList.add('drag-over'); });
+  area.addEventListener('dragleave', () => area.classList.remove('drag-over'));
+  area.addEventListener('drop', e => {
+    e.preventDefault();
+    area.classList.remove('drag-over');
+    const fakeInput = { files: e.dataTransfer.files, value: '' };
+    handleImageUpload(fakeInput);
+  });
+}
+
+function initImageUploader() {
+  currentImages = [];
+  renderImageGrid();
+  // Show the drop zone initially
+  document.getElementById('imgUploadArea').classList.add('visible');
+  setupImageDrop();
+}
+
+// ── GEM MODAL ──
+function openGemModal(id) {
+  editingGemId = id || null;
+  document.getElementById('gemModalTitle').textContent = id ? 'Edit Stone' : 'Add New Stone';
+  const fields = ['name','sub','type','ct','color','clarity','origin','treat','cert','price'];
+  if (id) {
+    const g = GEMS.find(x => x.id === id);
+    if (g) {
+      document.getElementById('f-sub').value = g.sub;
+      document.getElementById('f-type').value = g.type;
+      document.getElementById('f-ct').value = g.ct;
+      document.getElementById('f-color').value = g.color;
+      document.getElementById('f-clarity').value = g.clarity;
+      document.getElementById('f-origin').value = g.origin;
+      document.getElementById('f-treat').value = g.treat;
+      document.getElementById('f-cert').value = g.cert;
+      document.getElementById('f-price').value = g.price;
+      document.getElementById('f-sold').value = g.sold ? '1' : '0';
+      document.getElementById('f-stripe-link').value = g.stripeLink || '';
+      currentImages = g.images ? [...g.images] : [];
+    }
+  } else {
+    fields.forEach(f => { const el = document.getElementById('f-'+f); if(el) el.value = el.tagName==='SELECT'?el.options[0].value:''; });
+    currentImages = [];
+  }
+  renderImageGrid();
+  document.getElementById('imgUploadArea').classList.add('visible');
+  document.getElementById('gemModal').classList.add('open');
+  setTimeout(setupImageDrop, 100);
+}
+
+function saveGem() {
+  try {
+    const color = document.getElementById('f-color').value.trim();
+    const type  = document.getElementById('f-type').value;
+    const name  = color ? `${color} ${PILL_LABEL[type] || type}` : (PILL_LABEL[type] || type);
+    if (!type) { toast('Stone type is required', 'error'); return; }
+    const gem = {
+      id: editingGemId || nextGemId++,
+      name,
+      sub:        document.getElementById('f-sub').value.trim(),
+      type,
+      ct:         parseFloat(document.getElementById('f-ct').value) || 0,
+      color,
+      clarity:    document.getElementById('f-clarity').value,
+      origin:     document.getElementById('f-origin').value.trim(),
+      treat:      document.getElementById('f-treat').value,
+      cert:       document.getElementById('f-cert').value.trim(),
+      price:      parseInt(document.getElementById('f-price').value) || 0,
+      sold:       document.getElementById('f-sold').value === '1',
+      stripeLink: document.getElementById('f-stripe-link').value.trim(),
+      images:     [...currentImages],
+    };
+    if (editingGemId) {
+      const idx = GEMS.findIndex(g => g.id === editingGemId);
+      if (idx !== -1) GEMS[idx] = gem;
+      else GEMS.push(gem);
+      toast('Stone updated successfully', 'success');
+    } else {
+      GEMS.push(gem);
+      toast('New stone added to inventory', 'success');
+    }
+    persistGems();
+    closeModal('gemModal');
+    renderGemTable(GEMS);
+    renderDashboard();
+  } catch(err) {
+    console.error('saveGem error:', err);
+    toast('Error saving stone: ' + err.message, 'error');
+  }
+}
+
+function deleteGem(id) {
+  const g = GEMS.find(x => x.id === id);
+  showConfirm(
+    'Delete Stone',
+    `Are you sure you want to remove "${g?.name}" from inventory?`,
+    () => {
+      GEMS = GEMS.filter(x => x.id !== id);
+      persistGems();
+      renderGemTable(GEMS);
+      document.getElementById('gemBadge').textContent = GEMS.length;
+      toast('Stone removed from inventory', 'success');
+    }
+  );
+}
+
+// ── BLOG ──
+const GEM_COLORS = {
+  paraiba: 'linear-gradient(135deg, #001F26 0%, #003D4A 100%)',
+  ruby:    'linear-gradient(135deg, #1A0A0A 0%, #3D1010 100%)',
+  emerald: 'linear-gradient(135deg, #0D2B1D 0%, #1A4A2A 100%)',
+  sapphire:'linear-gradient(135deg, #0D1B35 0%, #1B3060 100%)',
+};
+const GEM_EMOJIS = { paraiba:'◉', ruby:'◆', emerald:'▣', sapphire:'◈' };
+
+function renderBlog() {
+  const grid = document.getElementById('blogGrid');
+  if (!POSTS.length) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="empty-state-icon">✦</div><div class="empty-state-title">No blog posts yet</div><button class="btn btn-primary" style="margin-top:16px;" onclick="openBlogModal()">Write First Post</button></div>`;
+    return;
+  }
+  grid.innerHTML = POSTS.map(p => `
+    <div class="blog-card">
+      <div class="blog-card-img" style="background:${GEM_COLORS[p.gem]||GEM_COLORS.paraiba};">
+        <span style="font-size:40px;opacity:0.5;color:white;">${GEM_EMOJIS[p.gem]||'◆'}</span>
+        <span class="blog-card-status ${p.status==='published'?'status-published':'status-draft'}">${p.status}</span>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-tag">${p.tag}</div>
+        <div class="blog-title">${p.title}</div>
+        <div class="blog-meta">${p.date || ''} · ${p.read || ''}</div>
+      </div>
+      <div class="blog-card-footer">
+        <button class="btn btn-ghost btn-sm" onclick="openBlogModal(${p.id})">✎ Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="deletePost(${p.id})">🗑</button>
+      </div>
+    </div>`).join('');
+  document.getElementById('blogBadge').textContent = POSTS.length;
+}
+
+function openBlogModal(id) {
+  editingPostId = id || null;
+  document.getElementById('blogModalTitle').textContent = id ? 'Edit Post' : 'New Blog Post';
+  if (id) {
+    const p = POSTS.find(x => x.id === id);
+    if (p) {
+      document.getElementById('b-title').value = p.title;
+      document.getElementById('b-tag').value = p.tag;
+      document.getElementById('b-status').value = p.status;
+      document.getElementById('b-gem').value = p.gem;
+      document.getElementById('b-excerpt').value = p.excerpt;
+      document.getElementById('b-read').value = p.read;
+      document.getElementById('blogEditor').innerHTML = p.body;
+    }
+  } else {
+    ['b-title','b-excerpt','b-read'].forEach(f => document.getElementById(f).value = '');
+    document.getElementById('blogEditor').innerHTML = '';
+  }
+  document.getElementById('blogModal').classList.add('open');
+}
+
+function savePost(forceStatus) {
+  const title = document.getElementById('b-title').value.trim();
+  if (!title) { toast('Post title is required', 'error'); return; }
+  const now = new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const post = {
+    id: editingPostId || nextPostId++,
+    title,
+    tag: document.getElementById('b-tag').value,
+    status: forceStatus || document.getElementById('b-status').value,
+    gem: document.getElementById('b-gem').value,
+    excerpt: document.getElementById('b-excerpt').value.trim(),
+    read: document.getElementById('b-read').value.trim() || '3 min read',
+    body: document.getElementById('blogEditor').innerHTML,
+    date: now,
+  };
+  if (editingPostId) {
+    const idx = POSTS.findIndex(p => p.id === editingPostId);
+    if (idx !== -1) POSTS[idx] = post;
+    toast('Post updated', 'success');
+  } else {
+    POSTS.push(post);
+    toast(post.status === 'published' ? 'Post published!' : 'Draft saved', 'success');
+  }
+  persistPosts();
+  closeModal('blogModal');
+  renderBlog();
+}
+
+function deletePost(id) {
+  const p = POSTS.find(x => x.id === id);
+  showConfirm(
+    'Delete Post',
+    `Delete "${p?.title}"? This cannot be undone.`,
+    () => {
+      POSTS = POSTS.filter(x => x.id !== id);
+      persistPosts();
+      renderBlog();
+      toast('Post deleted', 'success');
+    }
+  );
+}
+
+// ── RICH TEXT ──
+function fmt(cmd, val) {
+  document.getElementById('blogEditor').focus();
+  document.execCommand(cmd, false, val || null);
+}
+function clearEditor() {
+  document.getElementById('blogEditor').innerHTML = '';
+  document.getElementById('blogEditor').focus();
+}
+
+// ── MODALS ──
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if(e.target === m) closeModal(m.id); });
+});
+
+// ── CONFIRM ──
+function showConfirm(title, desc, cb) {
+  document.getElementById('confirmTitle').textContent = title;
+  document.getElementById('confirmDesc').textContent = desc;
+  confirmCallback = cb;
+  document.getElementById('confirmBtn').onclick = () => { cb(); closeConfirm(); };
+  document.getElementById('confirmOverlay').classList.add('open');
+}
+function closeConfirm() {
+  document.getElementById('confirmOverlay').classList.remove('open');
+}
+
+// ── TOAST ──
+function toast(msg, type = 'success') {
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.innerHTML = `<span>${type==='success'?'✓':'✕'}</span> ${msg}`;
+  document.getElementById('toastContainer').appendChild(el);
+  setTimeout(() => el.remove(), 3000);
+}
+
+// ── LOGIN ──
+const CREDENTIALS = { username: 'admin', password: 'Baron123!' };
+
+function checkSession() {
+  const loggedIn = sessionStorage.getItem('nn_admin_auth') === 'true';
+  if (loggedIn) {
+    document.getElementById('loginScreen').classList.add('hidden');
+  }
+}
+
+function doLogin() {
+  const user = document.getElementById('loginUser').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  const btn   = document.getElementById('loginBtn');
+  const err   = document.getElementById('loginError');
+
+  // Clear previous errors
+  err.classList.remove('show');
+  document.getElementById('loginUser').classList.remove('error');
+  document.getElementById('loginPass').classList.remove('error');
+
+  // Loading state
+  btn.classList.add('loading');
+  document.getElementById('loginBtnText').textContent = 'Signing in…';
+
+  setTimeout(() => {
+    if (user === CREDENTIALS.username && pass === CREDENTIALS.password) {
+      sessionStorage.setItem('nn_admin_auth', 'true');
+      document.getElementById('loginScreen').style.animation = 'none';
+      document.getElementById('loginScreen').style.opacity = '0';
+      document.getElementById('loginScreen').style.transition = 'opacity 0.4s ease';
+      setTimeout(() => document.getElementById('loginScreen').classList.add('hidden'), 400);
+      toast('Welcome back, Admin!', 'success');
+    } else {
+      err.classList.add('show');
+      document.getElementById('loginUser').classList.add('error');
+      document.getElementById('loginPass').classList.add('error');
+      document.getElementById('loginPass').value = '';
+      btn.classList.remove('loading');
+      document.getElementById('loginBtnText').textContent = 'Sign In';
+      // Shake animation
+      document.querySelector('.login-card').style.animation = 'shake 0.4s ease';
+      setTimeout(() => document.querySelector('.login-card').style.animation = '', 400);
+    }
+  }, 600);
+}
+
+function togglePw() {
+  const input = document.getElementById('loginPass');
+  input.type = input.type === 'password' ? 'text' : 'password';
+}
+
+function doLogout() {
+  sessionStorage.removeItem('nn_admin_auth');
+  const screen = document.getElementById('loginScreen');
+  screen.classList.remove('hidden');
+  screen.style.opacity = '0';
+  screen.style.transition = 'opacity 0.3s ease';
+  setTimeout(() => { screen.style.opacity = '1'; }, 10);
+  document.getElementById('loginUser').value = '';
+  document.getElementById('loginPass').value = '';
+  document.getElementById('loginError').classList.remove('show');
+}
+
+// Add shake keyframe dynamically
+const shakeStyle = document.createElement('style');
+shakeStyle.textContent = `
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+  }
+`;
+document.head.appendChild(shakeStyle);
+
+// ── ANALYTICS ──
+const COUNTRY_FLAGS = {
+  US:'🇺🇸', GB:'🇬🇧', FR:'🇫🇷', DE:'🇩🇪', IT:'🇮🇹', ES:'🇪🇸', NL:'🇳🇱', BE:'🇧🇪', CH:'🇨🇭', AT:'🇦🇹',
+  PT:'🇵🇹', PL:'🇵🇱', RO:'🇷🇴', BG:'🇧🇬', GR:'🇬🇷', SE:'🇸🇪', NO:'🇳🇴', DK:'🇩🇰', FI:'🇫🇮', IE:'🇮🇪',
+  CA:'🇨🇦', AU:'🇦🇺', NZ:'🇳🇿', JP:'🇯🇵', CN:'🇨🇳', IN:'🇮🇳', KR:'🇰🇷', SG:'🇸🇬', AE:'🇦🇪', SA:'🇸🇦',
+  TR:'🇹🇷', RU:'🇷🇺', UA:'🇺🇦', BR:'🇧🇷', MX:'🇲🇽', AR:'🇦🇷', ZA:'🇿🇦', EG:'🇪🇬', IL:'🇮🇱', HK:'🇭🇰',
+  CZ:'🇨🇿', HU:'🇭🇺', SK:'🇸🇰', LU:'🇱🇺', UNKNOWN:'🌐'
+};
+
+const COUNTRY_NAMES = {
+  US:'United States', GB:'United Kingdom', FR:'France', DE:'Germany', IT:'Italy', ES:'Spain',
+  NL:'Netherlands', BE:'Belgium', CH:'Switzerland', AT:'Austria', PT:'Portugal', PL:'Poland',
+  RO:'Romania', BG:'Bulgaria', GR:'Greece', SE:'Sweden', NO:'Norway', DK:'Denmark', FI:'Finland',
+  IE:'Ireland', CA:'Canada', AU:'Australia', NZ:'New Zealand', JP:'Japan', CN:'China', IN:'India',
+  KR:'South Korea', SG:'Singapore', AE:'UAE', SA:'Saudi Arabia', TR:'Türkiye', RU:'Russia',
+  UA:'Ukraine', BR:'Brazil', MX:'Mexico', AR:'Argentina', ZA:'South Africa', EG:'Egypt',
+  IL:'Israel', HK:'Hong Kong', CZ:'Czechia', HU:'Hungary', SK:'Slovakia', LU:'Luxembourg',
+  UNKNOWN:'Unknown'
+};
+
+let analyticsRange = '7';
+
+function loadAnalytics() {
+  try {
+    return JSON.parse(localStorage.getItem('nn_analytics') || '{"visits":[]}');
+  } catch(e) {
+    return { visits: [] };
+  }
+}
+
+function getFilteredVisits() {
+  const data = loadAnalytics();
+  if (analyticsRange === 'all') return data.visits;
+  const days = parseInt(analyticsRange);
+  const cutoff = Date.now() - (days * 24 * 60 * 60 * 1000);
+  return data.visits.filter(v => v.t >= cutoff);
+}
+
+function setAnalyticsRange(range, btn) {
+  analyticsRange = range;
+  document.querySelectorAll('.a-filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderAnalytics();
+}
+
+function renderAnalytics() {
+  const visits = getFilteredVisits();
+
+  if (!visits.length) {
+    const grid = document.querySelector('#view-analytics .a-grid');
+    document.getElementById('aStatsRow').innerHTML = `
+      <div style="grid-column:1/-1;" class="a-card">
+        <div class="a-empty">
+          <div class="a-empty-icon">📊</div>
+          <div style="font-size:16px;color:var(--text-2);margin-bottom:6px;">No analytics data yet</div>
+          <div>Once visitors browse your site, their data will appear here. Open your site in a new tab to record your first visit.</div>
+        </div>
+      </div>`;
+    document.getElementById('aChart').innerHTML = '';
+    document.getElementById('aChartLabels').innerHTML = '';
+    document.getElementById('aCountries').innerHTML = '<div class="a-empty" style="padding:30px;">No data</div>';
+    document.getElementById('aPages').innerHTML = '<div class="a-empty" style="padding:30px;">No data</div>';
+    document.getElementById('aDevices').innerHTML = '<div class="a-empty" style="padding:30px;">No data</div>';
+    document.getElementById('aBrowsers').innerHTML = '<div class="a-empty" style="padding:30px;">No data</div>';
+    document.getElementById('aLanguages').innerHTML = '<div class="a-empty" style="padding:30px;">No data</div>';
+    document.getElementById('aReferrers').innerHTML = '<div class="a-empty" style="padding:30px;">No data</div>';
+    document.getElementById('aRecent').innerHTML = '<div class="a-empty" style="padding:30px;">No data</div>';
+    return;
+  }
+
+  // ── Top stats ──
+  const totalVisits = visits.length;
+  const uniqueVisitors = new Set(visits.map(v => v.id)).size;
+  const totalPages = visits.length; // each entry = page view
+  const sessions = new Set(visits.map(v => v.session)).size;
+
+  // Average session duration (rough estimate)
+  const sessionDurations = {};
+  visits.forEach(v => {
+    if (!sessionDurations[v.session]) sessionDurations[v.session] = { min: v.t, max: v.t };
+    else {
+      sessionDurations[v.session].min = Math.min(sessionDurations[v.session].min, v.t);
+      sessionDurations[v.session].max = Math.max(sessionDurations[v.session].max, v.t);
+    }
+  });
+  const avgDuration = Object.values(sessionDurations)
+    .map(s => (s.max - s.min) / 1000)
+    .reduce((a,b) => a+b, 0) / Math.max(1, Object.keys(sessionDurations).length);
+
+  document.getElementById('aStatsRow').innerHTML = `
+    <div class="a-stat-card">
+      <span class="a-stat-icon">👁</span>
+      <div class="a-stat-label">Page Views</div>
+      <div class="a-stat-num">${totalPages.toLocaleString()}</div>
+    </div>
+    <div class="a-stat-card">
+      <span class="a-stat-icon">👤</span>
+      <div class="a-stat-label">Unique Visitors</div>
+      <div class="a-stat-num">${uniqueVisitors.toLocaleString()}</div>
+    </div>
+    <div class="a-stat-card">
+      <span class="a-stat-icon">⏱</span>
+      <div class="a-stat-label">Sessions</div>
+      <div class="a-stat-num">${sessions.toLocaleString()}</div>
+    </div>
+    <div class="a-stat-card">
+      <span class="a-stat-icon">⌛</span>
+      <div class="a-stat-label">Avg. Session</div>
+      <div class="a-stat-num">${formatDuration(avgDuration)}</div>
+    </div>
+  `;
+
+  // ── Visitors over time chart ──
+  const days = analyticsRange === 'all' ? 30 : parseInt(analyticsRange);
+  const buckets = {};
+  const labels = [];
+  for (let i = days - 1; i >= 0; i--) {
+    const d = new Date(Date.now() - i * 86400000);
+    const key = d.toISOString().slice(0, 10);
+    buckets[key] = 0;
+    labels.push(d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }));
+  }
+  visits.forEach(v => {
+    const key = new Date(v.t).toISOString().slice(0, 10);
+    if (buckets[key] !== undefined) buckets[key]++;
+  });
+  const values = Object.values(buckets);
+  const maxVal = Math.max(...values, 1);
+
+  document.getElementById('aChart').innerHTML = values.map((v, i) =>
+    `<div class="a-chart-bar" style="height:${(v / maxVal * 100)}%;" data-val="${v} visit${v!==1?'s':''}"></div>`
+  ).join('');
+  // Labels: show every Nth based on count
+  const step = Math.max(1, Math.ceil(values.length / 10));
+  document.getElementById('aChartLabels').innerHTML = labels.map((l, i) =>
+    `<span>${i % step === 0 ? l : ''}</span>`
+  ).join('');
+  document.getElementById('aChartRange').textContent = `${labels[0]} → ${labels[labels.length - 1]}`;
+
+  // ── Top countries ──
+  renderTopList('aCountries', visits, 'country', 8, (key) => `
+    <span class="a-list-flag">${COUNTRY_FLAGS[key] || '🌐'}</span>
+    <span class="a-list-name">${COUNTRY_NAMES[key] || key}</span>
+  `);
+
+  // ── Top pages ──
+  renderTopList('aPages', visits, 'page', 8, (key) => `
+    <span style="color:var(--gold);">→</span>
+    <span class="a-list-name" style="font-family:var(--mono,monospace);font-size:12px;">${key}</span>
+  `);
+
+  // ── Devices ──
+  renderTopList('aDevices', visits, 'device', 5, (key) => {
+    const icon = key === 'mobile' ? '📱' : key === 'tablet' ? '📱' : '🖥';
+    return `<span>${icon}</span><span class="a-list-name" style="text-transform:capitalize;">${key}</span>`;
+  });
+
+  // ── Browsers ──
+  renderTopList('aBrowsers', visits, 'browser', 5, (key) => `
+    <span>🌐</span><span class="a-list-name">${key}</span>
+  `);
+
+  // ── Languages ──
+  renderTopList('aLanguages', visits, 'lang', 8, (key) => `
+    <span>🗣</span><span class="a-list-name">${key.toUpperCase()}</span>
+  `);
+
+  // ── Referrers ──
+  renderTopList('aReferrers', visits, 'referrer', 8, (key) => `
+    <span>↗</span><span class="a-list-name" style="font-size:12px;">${key === 'direct' ? '(Direct / Bookmark)' : key}</span>
+  `);
+
+  // ── Recent activity ──
+  const recent = [...visits].sort((a,b) => b.t - a.t).slice(0, 30);
+  document.getElementById('aRecent').innerHTML = recent.map(v => `
+    <div class="a-list-item" style="grid-template-columns:24px 1fr auto;">
+      <span class="a-list-flag">${COUNTRY_FLAGS[v.country] || '🌐'}</span>
+      <div>
+        <div style="color:var(--text);font-size:12px;">${v.page}</div>
+        <div style="color:var(--text-3);font-size:10px;margin-top:2px;">
+          ${COUNTRY_NAMES[v.country] || 'Unknown'} · ${v.device} · ${v.browser}
+        </div>
+      </div>
+      <span style="color:var(--text-3);font-size:10px;white-space:nowrap;">${timeAgo(v.t)}</span>
+    </div>
+  `).join('');
+}
+
+function renderTopList(id, visits, key, limit, formatter) {
+  const counts = {};
+  visits.forEach(v => {
+    const k = v[key] || 'unknown';
+    counts[k] = (counts[k] || 0) + 1;
+  });
+  const sorted = Object.entries(counts).sort((a,b) => b[1] - a[1]).slice(0, limit);
+  const max = Math.max(...sorted.map(s => s[1]), 1);
+  const total = visits.length;
+
+  document.getElementById(id).innerHTML = sorted.map(([k, count]) => {
+    const pct = (count / total * 100).toFixed(1);
+    const barPct = (count / max * 100);
+    return `
+      <div class="a-list-item">
+        ${formatter(k)}
+        <div class="a-list-bar-wrap">
+          <div class="a-list-bar"><div class="a-list-bar-fill" style="width:${barPct}%;"></div></div>
+          <div class="a-list-val">${count} <span style="color:var(--text-3);">·${pct}%</span></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function formatDuration(seconds) {
+  if (seconds < 60) return Math.round(seconds) + 's';
+  if (seconds < 3600) return Math.round(seconds / 60) + 'm ' + Math.round(seconds % 60) + 's';
+  return Math.floor(seconds / 3600) + 'h ' + Math.round((seconds % 3600) / 60) + 'm';
+}
+
+function timeAgo(t) {
+  const diff = (Date.now() - t) / 1000;
+  if (diff < 60) return Math.floor(diff) + 's ago';
+  if (diff < 3600) return Math.floor(diff / 60) + 'm ago';
+  if (diff < 86400) return Math.floor(diff / 3600) + 'h ago';
+  return Math.floor(diff / 86400) + 'd ago';
+}
+
+function resetAnalytics() {
+  showConfirm('Reset Analytics', 'This will delete all visitor data. This cannot be undone. Continue?', () => {
+    localStorage.setItem('nn_analytics', JSON.stringify({ visits: [] }));
+    toast('Analytics data reset', 'success');
+    renderAnalytics();
+  });
+}
+
+// ── EXPORT STONES TO JSON ──
+function exportStonesJSON() {
+  const data = {
+    stones: GEMS,
+    lastUpdated: new Date().toISOString(),
+    note: "Replace data/stones.json on your live site with this file. All visitors will see the updated inventory."
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'stones.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  toast('stones.json downloaded — upload it to data/stones.json on your site', 'success');
+}
+
+// ── MESSAGES ──
+function loadMessages() {
+  return JSON.parse(localStorage.getItem('nn_messages') || '[]');
+}
+function saveMessages(msgs) {
+  localStorage.setItem('nn_messages', JSON.stringify(msgs));
+}
+
+function updateMsgBadge() {
+  const msgs = loadMessages();
+  const unread = msgs.filter(m => !m.read).length;
+  const badge = document.getElementById('msgBadge');
+  if (badge) {
+    badge.textContent = unread;
+    badge.style.display = unread > 0 ? '' : 'none';
+  }
+}
+
+function renderMessages() {
+  const msgs = loadMessages();
+  const unread = msgs.filter(m => !m.read).length;
+
+  // Stats
+  document.getElementById('msgStatsRow').innerHTML = `
+    <div class="msg-stat">
+      <div class="msg-stat-num">${msgs.length}</div>
+      <div class="msg-stat-label">Total Messages</div>
+    </div>
+    <div class="msg-stat" style="border-left:3px solid #E05252;">
+      <div class="msg-stat-num" style="color:#E05252;">${unread}</div>
+      <div class="msg-stat-label">Unread</div>
+    </div>
+    <div class="msg-stat" style="border-left:3px solid var(--success);">
+      <div class="msg-stat-num" style="color:var(--success);">${msgs.length - unread}</div>
+      <div class="msg-stat-label">Read</div>
+    </div>
+  `;
+
+  const list = document.getElementById('msgList');
+  if (!msgs.length) {
+    list.innerHTML = `<div class="msg-empty"><div class="msg-empty-icon">✉</div><div style="font-size:16px;color:var(--text-2);margin-bottom:8px;">No messages yet</div><div style="font-size:13px;">Messages from your contact form will appear here.</div></div>`;
+    return;
+  }
+
+  list.innerHTML = msgs.map(m => `
+    <div class="msg-card ${m.read?'read':'unread'}" onclick="openMsgDetail(${m.id})">
+      <div>
+        <div style="display:flex;align-items:center;">
+          ${!m.read ? '<span class="unread-dot"></span>' : ''}
+          <div class="msg-name">${m.firstname} ${m.lastname}</div>
+        </div>
+        <div class="msg-subject">${m.subject}</div>
+        <div class="msg-preview">${m.message.slice(0,120)}${m.message.length>120?'…':''}</div>
+        <div class="msg-email">✉ ${m.email}${m.phone?' · 📞 '+m.phone:''}</div>
+      </div>
+      <div class="msg-meta">
+        <div>${m.date}</div>
+        <div>${m.time}</div>
+        ${!m.read?`<div style="margin-top:6px;font-size:9px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#E05252;">NEW</div>`:''}
+      </div>
+    </div>
+  `).join('');
+}
+
+let currentMsgId = null;
+
+function openMsgDetail(id) {
+  const msgs = loadMessages();
+  const m = msgs.find(x => x.id === id);
+  if (!m) return;
+  currentMsgId = id;
+
+  // Mark as read
+  if (!m.read) {
+    m.read = true;
+    saveMessages(msgs);
+    updateMsgBadge();
+    renderMessages();
+  }
+
+  document.getElementById('mdSubject').textContent = m.subject;
+  document.getElementById('mdDate').textContent = `${m.date} at ${m.time}`;
+  document.getElementById('mdFrom').textContent = `${m.firstname} ${m.lastname}`;
+  document.getElementById('mdEmail').textContent = m.email;
+  document.getElementById('mdEmail').href = `mailto:${m.email}?subject=Re: ${encodeURIComponent(m.subject)}`;
+  document.getElementById('mdReplyBtn').href = `mailto:${m.email}?subject=Re: ${encodeURIComponent(m.subject)}&body=${encodeURIComponent('\n\n---\nOriginal message from ' + m.firstname + ':\n' + m.message)}`;
+  document.getElementById('mdMessage').textContent = m.message;
+
+  if (m.phone) {
+    document.getElementById('mdPhoneWrap').style.display = '';
+    document.getElementById('mdPhone').textContent = m.phone;
+  } else {
+    document.getElementById('mdPhoneWrap').style.display = 'none';
+  }
+
+  document.getElementById('mdDeleteBtn').onclick = () => deleteMsg(id);
+  document.getElementById('msgDetailOverlay').classList.add('open');
+}
+
+function closeMsgDetail() {
+  document.getElementById('msgDetailOverlay').classList.remove('open');
+  currentMsgId = null;
+}
+
+function deleteMsg(id) {
+  showConfirm('Delete Message', 'Are you sure you want to delete this message?', () => {
+    let msgs = loadMessages().filter(m => m.id !== id);
+    saveMessages(msgs);
+    closeMsgDetail();
+    renderMessages();
+    updateMsgBadge();
+    toast('Message deleted', 'success');
+  });
+}
+
+// Listen for new messages from contact form
+adminChannel.addEventListener('message', (e) => {
+  if (e.data.type === 'NEW_MESSAGE') {
+    updateMsgBadge();
+    if (document.getElementById('view-messages').classList.contains('active')) {
+      renderMessages();
+    }
+    toast('New message received!', 'success');
+  }
+  if (e.data.type === 'NEW_VISIT') {
+    if (document.getElementById('view-analytics').classList.contains('active')) {
+      renderAnalytics();
+    }
+  }
+});
+
+// ── MESSAGES ── (end)
+checkSession();
+loadData();
+renderDashboard();
+updateMsgBadge();
+
+// ESC to close modals
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
+    closeConfirm();
+  }
+});
+</script>
+<!-- IMAGE LIGHTBOX -->
+<div id="imgLightbox" onclick="closeLightbox()">
+  <img id="lbImg" src="" alt="">
+  <div class="lb-toolbar" onclick="event.stopPropagation()">
+    <button class="lb-btn" onclick="lbNav(-1)">‹</button>
+    <span class="lb-counter" id="lbCounter"></span>
+    <button class="lb-btn" onclick="lbNav(1)">›</button>
+    <button class="lb-btn" style="margin-left:8px;font-size:14px;" onclick="closeLightbox()">✕</button>
+  </div>
+</div>
+
+</body>
+</html>
